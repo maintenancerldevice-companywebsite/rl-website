@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryobi Lao IT Service — システム開発・kintone・ITサポート(ラオス・ビエンチャン)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;800;900&family=Noto+Sans+Lao:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#2456a3; --navy2:#2e6fc4; --deep:#143a75; --sky:#eaf2fb; --ink:#2a3342;
+  --muted:#68738c; --line:#dbe4ef; --accent:#2a9db5; --accent2:#59c2d6; --teal:#2a9db5; --bg:#ffffff;
+  --dia1:#1d5e8a; --dia2:#4b7d99; --dia3:#cfdae2; --dia4:#174a6e;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:"Noto Sans JP","Noto Sans Lao","Noto Sans Thai",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.9;}
+img{max-width:100%;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP","Noto Sans Lao",sans-serif;}
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;background:#fff;
+  box-shadow:0 1px 0 var(--line);
+}
+.hd{display:flex;align-items:center;gap:16px;height:66px;}
+.logo-img{height:38px;width:auto;display:block;}
+.grp-img{height:38px;width:auto;display:block;}
+.fb-ic{width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex:none;}
+.fb-ic img{width:30px;height:30px;display:block;}
+.svc-tag{
+  font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--navy);
+  border:1.5px solid var(--navy);border-radius:4px;padding:3px 8px;line-height:1;white-space:nowrap;
+}
+.grp{
+  margin-left:auto;display:flex;align-items:center;gap:14px;
+}
+.hd2r{border-top:1px solid var(--line);background:#fff;}
+.hd2{display:flex;align-items:center;gap:24px;height:46px;}
+nav.gnav{display:flex;gap:24px;}
+nav.gnav a{color:#444f63;text-decoration:none;font-size:13px;font-weight:700;}
+nav.gnav a:hover{color:var(--navy2);}
+.srch{
+  margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);
+  border-radius:4px;padding:5px 10px;font-size:12px;color:var(--muted);min-width:180px;background:#fff;
+}
+@media(max-width:880px){.srch{display:none;}.hd2{overflow-x:auto;}}
+.langs{display:flex;gap:3px;background:var(--sky);border-radius:999px;padding:3px;}
+.langs button{border:0;background:transparent;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;cursor:pointer;font-family:inherit;color:var(--muted);}
+.langs button.on{background:var(--navy);color:#fff;}
+.cta-s{
+  background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:800;
+  border-radius:999px;padding:9px 18px;white-space:nowrap;
+}
+@media(max-width:880px){nav.gnav{display:none;}}
+/* ---------- hero (Ryobi Lao style: white + diamond mosaic) ---------- */
+.hero{
+  background:linear-gradient(180deg,#ffffff 0%,#f2f7fc 100%);
+  color:var(--ink);padding:80px 0 66px;position:relative;overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+.dias{position:absolute;inset:0;pointer-events:none;}
+.dias i{
+  position:absolute;display:block;transform:rotate(45deg);border-radius:10px;
+}
+.dias .d1{width:140px;height:140px;background:var(--dia1);right:13%;top:10%;opacity:.88;}
+.dias .d2{width:84px;height:84px;background:var(--dia3);right:25%;top:48%;opacity:.9;}
+.dias .d3{width:190px;height:190px;background:var(--dia2);right:2%;top:48%;opacity:.78;}
+.dias .d4{width:56px;height:56px;background:var(--dia4);right:21%;top:-3%;opacity:.85;}
+.dias .d5{width:40px;height:40px;background:var(--accent);right:32%;top:28%;opacity:.85;}
+.dias .d6{width:104px;height:104px;background:var(--dia3);right:-3%;top:3%;opacity:.9;}
+.dias .d7{width:24px;height:24px;background:var(--dia1);right:29%;bottom:8%;opacity:.8;}
+.dias .d8{width:14px;height:14px;background:var(--accent2);right:10%;top:2%;opacity:.8;}
+.dias .d9{width:70px;height:70px;background:#e4edf5;left:-24px;bottom:-24px;opacity:.9;}
+@media(max-width:880px){.dias{opacity:.25;}}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:8px;background:var(--sky);
+  border:1px solid #c8dbf2;border-radius:999px;padding:6px 16px;font-size:12.5px;font-weight:800;
+  letter-spacing:.05em;color:var(--navy);position:relative;z-index:2;
+}
+.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.45;margin:20px 0 14px;font-weight:900;color:var(--navy);position:relative;z-index:2;}
+.hero h1 .gold{color:var(--accent);}
+.hero p.lead{font-size:16px;max-width:600px;color:#3d4a61;margin:0 0 30px;position:relative;z-index:2;}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2;}
+.btn{
+  display:inline-block;text-decoration:none;font-weight:800;font-size:14.5px;border-radius:10px;
+  padding:14px 28px;transition:transform .12s;
+}
+.btn:active{transform:scale(.97);}
+.btn.gold{background:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(36,86,163,.28);}
+.btn.ghost{border:1.5px solid var(--navy);color:var(--navy);background:#fff;}
+.hero .stats{display:flex;gap:34px;margin-top:42px;flex-wrap:wrap;position:relative;z-index:2;}
+.hero .stat b{font-size:26px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;color:var(--navy);}
+.hero .stat span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;}
+/* ---------- sections ---------- */
+section{padding:74px 0;}
+section.alt{background:#f6f9fd;}
+.sec-h{text-align:center;margin-bottom:44px;}
+.sec-h .eng{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.24em;display:inline-flex;align-items:center;gap:10px;}
+.sec-h .eng::before,.sec-h .eng::after{content:"";width:8px;height:8px;background:currentColor;transform:rotate(45deg);border-radius:2px;opacity:.7;}
+.sec-h h2{font-size:clamp(22px,3vw,32px);margin:6px 0 10px;font-weight:900;color:var(--navy);line-height:1.5;}
+.sec-h p{color:var(--muted);font-size:14px;max-width:660px;margin:0 auto;}
+/* strengths */
+.str{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.str .card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;text-align:center;
+  box-shadow:0 6px 22px rgba(18,48,107,.05);
+}
+.str .num{
+  font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:36px;color:var(--accent);
+  line-height:1;
+}
+.str h3{font-size:17px;margin:12px 0 8px;color:var(--navy);line-height:1.5;}
+.str p{font-size:13px;color:var(--muted);margin:0;}
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.svc{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;position:relative;
+  transition:transform .15s, box-shadow .15s;cursor:pointer;
+}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(18,48,107,.10);}
+.svc .ic{font-size:32px;line-height:1;}
+.svc h3{font-size:15.5px;margin:12px 0 4px;color:var(--navy);line-height:1.5;}
+.svc .u{font-size:11px;font-weight:800;color:var(--accent);}
+.svc p{font-size:12.5px;color:var(--muted);margin:8px 0 0;}
+.svc .new{
+  position:absolute;top:14px;right:14px;background:#e04545;color:#fff;font-size:10px;
+  font-weight:800;border-radius:999px;padding:2px 9px;
+}
+.svc .more{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;color:var(--navy2);}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:fl;}
+.flow .fs{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 14px 16px;text-align:center;position:relative;
+}
+.flow .fs::before{
+  counter-increment:fl;content:"0" counter(fl);
+  font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;color:var(--sky);
+  -webkit-text-stroke:1.5px var(--navy2);font-size:30px;line-height:1;display:block;margin-bottom:8px;
+}
+.flow .fs b{font-size:13.5px;color:var(--navy);display:block;line-height:1.5;}
+.flow .fs span{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.6;}
+.flow .fs:not(:last-child)::after{
+  content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);
+  color:var(--accent);font-weight:900;font-size:18px;z-index:2;
+}
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.case{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+.case .tag{background:var(--navy);color:#fff;font-size:11px;font-weight:800;padding:7px 14px;display:flex;justify-content:space-between;}
+.case .bd{padding:18px;}
+.case h3{font-size:14.5px;color:var(--navy);margin:0 0 8px;line-height:1.6;}
+.case p{font-size:12.5px;color:var(--muted);margin:0;}
+.case .res{margin-top:12px;background:var(--sky);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;color:var(--navy2);}
+/* company */
+.co{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:start;}
+.co table{width:100%;border-collapse:collapse;font-size:13.5px;}
+.co th{width:130px;text-align:left;color:var(--navy);font-weight:800;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap;}
+.co td{padding:11px 8px;border-bottom:1px solid var(--line);}
+.co .msg{background:#f6f9fd;border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:20px 22px;font-size:13.5px;}
+/* facebook band */
+.fbband{background:#fff;border-top:1px solid var(--line);}
+.fbband .in{
+  display:flex;align-items:center;gap:22px;justify-content:space-between;flex-wrap:wrap;
+  background:linear-gradient(120deg,#eaf2fb,#f5f9fe);border:1px solid #cfe0f4;border-radius:18px;padding:26px 30px;
+}
+.fbband h3{margin:0 0 4px;font-size:19px;color:var(--navy);}
+.fbband p{margin:0;font-size:13px;color:var(--muted);}
+.fbband .fbtn{
+  display:inline-flex;align-items:center;gap:11px;background:#1877f2;color:#fff;text-decoration:none;
+  font-weight:800;font-size:15.5px;border-radius:14px;padding:14px 30px;white-space:nowrap;
+  box-shadow:0 6px 16px rgba(24,119,242,.3);
+}
+/* contact */
+.contact{background:linear-gradient(130deg,#143a75,#2456a3 60%,#2e6fc4);color:#fff;position:relative;overflow:hidden;}
+.contact::before,.contact::after{content:"";position:absolute;width:220px;height:220px;transform:rotate(45deg);border-radius:14px;background:rgba(255,255,255,.06);}
+.contact::before{left:-90px;top:-70px;}
+.contact::after{right:-80px;bottom:-90px;}
+.contact .sec-h h2,.contact .sec-h p{color:#fff;}
+.contact .sec-h p{opacity:.85;}
+.cform{max-width:620px;margin:0 auto;background:#fff;border-radius:20px;padding:30px 30px 26px;color:var(--ink);}
+.cform label{display:block;font-size:12.5px;font-weight:800;color:var(--navy);margin:14px 0 5px;}
+.cform label .req{color:#e04545;font-size:10px;margin-left:6px;}
+.cform input,.cform select,.cform textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;
+  font-family:inherit;font-size:14px;background:#fbfcfe;color:var(--ink);
+}
+.cform textarea{min-height:110px;resize:vertical;}
+.cform button{
+  display:block;width:100%;border:0;background:var(--accent);color:#fff;font-family:inherit;
+  font-size:15.5px;font-weight:800;border-radius:13px;padding:15px;margin-top:20px;cursor:pointer;
+}
+.cform .alt-c{text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0;}
+/* footer */
+footer{background:#f4f7fb;border-top:1px solid var(--line);color:#55617a;font-size:12.5px;padding:38px 0 26px;}
+footer .fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px;margin-bottom:26px;}
+footer .fb b{color:var(--navy);font-size:14px;display:block;margin-bottom:8px;}
+footer .fb a{display:block;color:#55617a;text-decoration:none;padding:3px 0;font-weight:600;}
+footer .fb a:hover{color:var(--navy2);}
+footer .fbrand{display:flex;gap:10px;align-items:flex-start;}
+footer .fbrand .t{font-weight:900;color:var(--navy);font-size:16px;font-family:"Zen Kaku Gothic New",sans-serif;letter-spacing:.05em;}
+footer .fbrand .t small{display:block;font-size:9px;letter-spacing:.2em;color:var(--muted);font-family:"Noto Sans JP",sans-serif;}
+footer .addr{margin-top:10px;line-height:1.9;}
+footer .f{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:16px;font-size:11.5px;color:#7c879c;}
+@media(max-width:880px){footer .fgrid{grid-template-columns:1fr;}}
+/* modal (service detail) */
+.ovl{position:fixed;inset:0;background:rgba(10,20,45,.5);display:none;z-index:60;padding:20px;overflow-y:auto;}
+.ovl.on{display:flex;align-items:flex-start;justify-content:center;}
+.modal{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:30px;margin:4vh 0;}
+.modal .hd2{display:flex;gap:14px;align-items:center;}
+.modal .ic{width:54px;height:54px;border-radius:14px;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:27px;flex:none;}
+.modal h3{margin:0;font-size:19px;color:var(--navy);line-height:1.4;}
+.modal .u{font-size:12px;color:var(--accent);font-weight:800;}
+.modal p.d{font-size:13.5px;margin:14px 0;}
+.modal .lbl{font-size:11.5px;font-weight:800;color:var(--navy2);letter-spacing:.06em;margin:16px 0 6px;}
+.modal ul{margin:0;padding-left:19px;font-size:13px;line-height:2;}
+.modal .close{
+  margin-top:20px;display:flex;gap:10px;
+}
+.modal .close a{flex:1;text-align:center;}
+.modal .close .x{
+  flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:12px;
+  font-family:inherit;font-weight:800;font-size:13px;padding:0 20px;cursor:pointer;
+}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;
+  font-size:13.5px;font-weight:700;border-radius:999px;padding:11px 24px;opacity:0;transition:all .25s;z-index:70;pointer-events:none;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+.note{font-size:10.5px;color:var(--muted);text-align:center;margin-top:26px;}
+@media(max-width:960px){
+  .svcs{grid-template-columns:repeat(2,1fr);}
+  .str{grid-template-columns:1fr;}
+  .flow{grid-template-columns:1fr;}
+  .flow .fs:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%);}
+  .flow{gap:20px;}
+  .cases{grid-template-columns:1fr;}
+  .co{grid-template-columns:1fr;}
+}
+@media(max-width:560px){.svcs{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ============ header ============ -->
+<header>
+  <div class="wrap hd">
+    <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+      <img class="logo-img" src="data:image/png;base64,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" alt="RYOBI LAO">
+      <span class="svc-tag">IT SERVICE</span>
+    </a>
+    <div class="grp">
+      <div class="langs">
+        <button data-lang="ja" class="on">日</button>
+        <button data-lang="lo">ລາວ</button>
+        <button data-lang="th">ไทย</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a class="fb-ic" href="https://www.facebook.com/ryobilao" target="_blank" rel="noopener" title="Facebook"><img src="data:image/png;base64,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" alt="Facebook"></a>
+      <img class="grp-img" src="data:image/png;base64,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" alt="Ryobi Group">
+    </div>
+  </div>
+  <div class="hd2r">
+    <div class="wrap hd2">
+      <nav class="gnav">
+        <a href="#services" data-i="n_s">サービス</a>
+        <a href="#strength" data-i="n_st">選ばれる理由</a>
+        <a href="#flow" data-i="n_f">ご依頼の流れ</a>
+        <a href="#cases" data-i="n_ca">導入事例</a>
+        <a href="#company" data-i="n_co">会社情報</a>
+      </nav>
+      <div class="srch">🔍 <span data-i="srch">サイト内検索</span></div>
+      <a class="cta-s" href="#contact" data-i="n_c">無料相談</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ hero ============ -->
+<div class="hero">
+  <div class="dias"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i><i class="d6"></i><i class="d7"></i><i class="d8"></i><i class="d9"></i></div>
+  <div class="wrap">
+    <span class="eyebrow">🇱🇦 <span data-i="h_eb">ビエンチャン発・日系ITカンパニー</span></span>
+    <h1><span data-i="h_t1">ラオスのビジネスに、</span><br><span class="gold" data-i="h_t2">日本品質のIT</span><span data-i="h_t3">を。</span></h1>
+    <p class="lead" data-i="h_p">システム開発、kintone、AI活用、ITサポートまで。日本語・ラオス語・タイ語のトリリンガルSEチームが、要件定義から保守運用までワンストップで伴走します。</p>
+    <div class="btns">
+      <a class="btn gold" href="#contact" data-i="h_b1">無料相談・お見積り</a>
+      <a class="btn ghost" href="#services" data-i="h_b2">サービスを見る</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3<span style="font-size:15px;">ヶ国語</span></b><span data-i="h_s1">日・ラオス・タイ語対応</span></div>
+      <div class="stat"><b>2<span style="font-size:15px;">拠点連携</span></b><span data-i="h_s2">日本本社(両備システムズ)と連携</span></div>
+      <div class="stat"><b>9<span style="font-size:15px;">分野</span></b><span data-i="h_s3">開発から保守・教育まで</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ services ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="eng">SERVICES</div>
+      <h2 data-i="s_h">サービス一覧</h2>
+      <p data-i="s_p">マッチングではなく、当社のSEが直接ご対応。すべてのサービスで日本語・ラオス語の窓口をご用意しています。</p>
+    </div>
+    <div class="svcs" id="svcs"></div>
+  </div>
+</section>
+
+<!-- ============ strengths ============ -->
+<section class="alt" id="strength">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="eng">WHY RYOBI LAO</div>
+      <h2 data-i="w_h">選ばれる3つの理由</h2>
+    </div>
+    <div class="str">
+      <div class="card"><div class="num">01</div><h3 data-i="w1_t">トリリンガルSEチーム</h3><p data-i="w1_p">日本語・ラオス語・タイ語を話すエンジニアが在籍。日本本社との会議も、現地スタッフへの説明も、通訳を挟まず直接対応します。</p></div>
+      <div class="card"><div class="num">02</div><h3 data-i="w2_t">日本品質 × 現地価格</h3><p data-i="w2_p">両備システムズ(日本・岡山)の開発標準に基づく設計・テスト工程を、ラオスの現地コストでご提供します。</p></div>
+      <div class="card"><div class="num">03</div><h3 data-i="w3_t">政府・国際機関の実績</h3><p data-i="w3_p">日本政府機関(METI・JICA等)やラオス政府向けプロジェクトの経験を持つチームが、企業のDXにも同じ品質で取り組みます。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ flow ============ -->
+<section id="flow">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="eng">FLOW</div>
+      <h2 data-i="f_h">ご依頼の流れ</h2>
+      <p data-i="f_p">初回のご相談からお見積りまでは無料です。まずはお気軽にご連絡ください。</p>
+    </div>
+    <div class="flow">
+      <div class="fs"><b data-i="f1_t">お問い合わせ</b><span data-i="f1_p">フォーム・メール・WhatsAppで受付</span></div>
+      <div class="fs"><b data-i="f2_t">ヒアリング</b><span data-i="f2_p">業務課題を訪問またはオンラインで確認</span></div>
+      <div class="fs"><b data-i="f3_t">ご提案・お見積り</b><span data-i="f3_p">最適な構成と費用をご提示(無料)</span></div>
+      <div class="fs"><b data-i="f4_t">ご契約・開発</b><span data-i="f4_p">進捗を定例で共有しながら開発</span></div>
+      <div class="fs"><b data-i="f5_t">納品・保守</b><span data-i="f5_p">トレーニングと保守で定着まで支援</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ cases ============ -->
+<section class="alt" id="cases">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="eng">CASE STUDIES</div>
+      <h2 data-i="c_h">導入イメージ・事例</h2>
+      <p data-i="c_p">※ 掲載内容はサービス導入イメージの例です。</p>
+    </div>
+    <div class="cases">
+      <div class="case"><div class="tag"><span data-i="c1_g">物流業</span><span>kintone</span></div><div class="bd">
+        <h3 data-i="c1_t">配送進捗の見える化アプリ</h3>
+        <p data-i="c1_p">紙とチャットで管理していた配送案件をkintoneに集約。ドライバーはスマホで状況を入力し、事務所はリアルタイムで把握。</p>
+        <div class="res" data-i="c1_r">▶ 電話確認の手間を大幅削減、日次報告を自動化</div>
+      </div></div>
+      <div class="case"><div class="tag"><span data-i="c2_g">日系製造業</span><span>Bridge SE</span></div><div class="bd">
+        <h3 data-i="c2_t">日本本社との開発ブリッジ</h3>
+        <p data-i="c2_p">トリリンガルSEが本社定例に参加し、仕様のすれ違いを解消。現地スタッフへの落とし込みもラオス語で直接実施。</p>
+        <div class="res" data-i="c2_r">▶ 手戻りの削減と、現地チームの立ち上げを両立</div>
+      </div></div>
+      <div class="case"><div class="tag"><span data-i="c3_g">サービス業</span><span>AI × kintone</span></div><div class="bd">
+        <h3 data-i="c3_t">AIによる日報の自動要約</h3>
+        <p data-i="c3_p">ラオス語・日本語が混在する店舗日報をAIが要約・翻訳してkintoneに蓄積。マネージャーは要点だけを毎朝確認。</p>
+        <div class="res" data-i="c3_r">▶ 報告確認の時間を短縮し、多言語の壁を解消</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ company ============ -->
+<section id="company">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="eng">COMPANY</div>
+      <h2 data-i="co_h">会社情報</h2>
+    </div>
+    <div class="co">
+      <table>
+        <tr><th data-i="co1">会社名</th><td>Ryobi Lao Co., Ltd.(リョービラオ)</td></tr>
+        <tr><th data-i="co6">設立</th><td data-i="co6v">2019年1月14日</td></tr>
+        <tr><th data-i="co7">代表者</th><td data-i="co7v">小野田 吉孝(Onoda Yoshitaka)</td></tr>
+        <tr><th data-i="co2">所在地</th><td data-i="co2v">Viengvang Tower, 15 Rue Bourichane, ビエンチャン特別市, ラオス人民民主共和国</td></tr>
+        <tr><th data-i="co8">従業員数</th><td data-i="co8v">22名(日本人・ラオス人SE)</td></tr>
+        <tr><th data-i="co3">親会社</th><td data-i="co3v">株式会社両備システムズ(日本・岡山市/両備グループ)</td></tr>
+        <tr><th data-i="co4">事業内容</th><td data-i="co4v">システム開発、政府・公共機関向けソリューション(電子政府/MRV/観光DX)、kintone/Wagby導入、ITサポート、IT人材、DXコンサルティング</td></tr>
+        <tr><th data-i="co9">主要実績分野</th><td data-i="co9v">日本政府機関(METI・JICA等)関連事業、ラオス政府向け提案、日系・ローカル企業のDX支援</td></tr>
+        <tr><th data-i="co5">対応言語</th><td data-i="co5v">日本語・ラオス語・タイ語・英語</td></tr>
+        <tr><th>TEL</th><td><a href="tel:+8562055936038" style="color:var(--ink);text-decoration:none;">+856 20 5593 6038</a></td></tr>
+        <tr><th>SNS</th><td><a href="https://www.facebook.com/ryobilao" target="_blank" rel="noopener" style="color:var(--navy2);font-weight:700;text-decoration:none;">📘 facebook.com/ryobilao</a></td></tr>
+      </table>
+      <div class="msg">
+        <b data-i="co_m1">「ラオスと日本のあいだに、確かなITの橋を。」</b><br>
+        <span data-i="co_m2">私たちは、ラオスで働く企業・団体の皆さまが安心してITを活用できるよう、言語の壁と品質の壁を取り除くことを使命としています。小さなご相談から大規模開発まで、同じ誠実さでお応えします。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ facebook ============ -->
+<section class="fbband" id="facebook" style="padding:40px 0;">
+  <div class="wrap">
+    <div class="in">
+      <div>
+        <h3 data-i="fb_t">最新の活動・事例はFacebookで発信中</h3>
+        <p data-i="fb_p">導入事例、社内の様子、採用情報などを日本語・ラオス語で更新しています。フォローして最新情報を受け取ってください。</p>
+      </div>
+      <a class="fbtn" href="https://www.facebook.com/ryobilao" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="" style="width:24px;height:24px;"><span data-i="fb_b">Facebookページをフォロー</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ contact ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="eng" style="color:var(--accent2);">CONTACT</div>
+      <h2 data-i="ct_h">無料相談・お見積り</h2>
+      <p data-i="ct_p">2営業日以内に、日本語またはラオス語でご返信します。</p>
+    </div>
+    <div class="cform">
+      <label data-i="ct_co">会社名<span class="req" data-i="req">必須</span></label>
+      <input placeholder="ABC Trading Lao Co., Ltd.">
+      <label data-i="ct_nm">ご担当者名<span class="req" data-i="req2">必須</span></label>
+      <input placeholder="Phoutthaly">
+      <label data-i="ct_ml">メールアドレス / WhatsApp<span class="req" data-i="req3">必須</span></label>
+      <input placeholder="example@company.la">
+      <label data-i="ct_sv">ご興味のあるサービス</label>
+      <select id="ct-svc"></select>
+      <label data-i="ct_dt">ご相談内容</label>
+      <textarea placeholder="…"></textarea>
+      <button onclick="sendForm()" data-i="ct_send">送信する(無料)</button>
+      <p class="alt-c"><span data-i="ct_alt">お急ぎの場合: +856 20 5593 6038 / info@ryobilao.com</span><br>
+      <a href="https://m.me/ryobilao" target="_blank" rel="noopener" style="color:#1877f2;font-weight:800;text-decoration:none;" data-i="ct_fb">📘 Facebookメッセンジャーでも受付中</a></p>
+    </div>
+    <p class="note" style="color:rgba(255,255,255,.55);" data-i="note">※ 本ページはプロトタイプ(デモ)です。掲載内容・事例は例示です。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fb">
+        <div class="fbrand">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAAA8CAYAAADsUJZ7AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAACOmSURBVHhe7Z15eBRV1v+/1Xv2fScLAZJAQiQgq6CyKgiKo+KIMi6Igzr66qCv+r4DjjMKboCK77gx6k9wYxxEHXFDdsKShC0QSEjIShayp7N0p7vq/v6oqu7q6qrq7hAUYn2e5zxdfe+tqpuuyqlzzj33FmXraCVQUVFRGUBQdGe7qthUVFQGFJS9q0NVbCoqKgMKytZl9lmxEQAtvUClBWi3iWs9QwgBiOATAGELuC/EtQ1cv7NFUm2c247DcW0CDRSGhJuQHGaERkOJu6SiojKAoBhLt8+KrcYCfFwH1FsBCy2uVYYwDBhCQBgCwjCcEDDcJ2EIGJoBAQMwYLcJ29a5ze9LwBAGhGZAGEgfk2tvoICoAB1uvyIKs4eHi7uloqIygKBoHxUbTYAXzwLVVnGNZ5wKigAMAcMpH3ZboMAEikuoqFhlxSk2wio6EK6MFipI5768EtUQgqxYfzw1NQlxwXpx11RUVAYQFGOx+KTYCjuBdZXiUs+wyoiAMLRASQkVFlsO3mIjcCgv3upiaNppsXGKzLEv4ZWl03rj2ycE6TEzLQy/y45EkEEr7pqKisoAg2J6fVNsu1qAjXXiUg/wCojwCknG/STuLqSwnNCscmQYBnBRbIJ9BYqQIgTThoTgjpwopEaYoEbWVFR+G1DEbvNNsbUCG8+JS+URupcgnOJxU2zu7qerNcdtE+44jKv76equsm1MOgqLRkfhzpxocZdUVFQGOBRj812xbagVl0rDKiPWJYQguO9UTrRzW8bldJTzbil3TEIL9hUoQUII0iKMeGhiHEbFB4i7pKKi8huAIrRvim1nM7DBC1fUYZU53E+R9SVwM90Vm9D9ZEDA7SdQbNKWH8GsoSFYPC4GscEG1fVUUfmNQjG+uqItwEceLDZHIN8xasmw8TE591NiNNS1HT9yyik6kWIjDAMdBdwzJhp3jY4Sd0dFReU3BsXQdp8U284WZVfUxZ3k3UOR++lqsQnaEwIilbvGxedc3E/eomMIggwUlo6PwXXpYdCpybe/CJUNZlQ1dcHcZUOz2Zn7E+SnR0igAUmRARgSH+yyz6WGnWZH3+XQaTWg1NvpgmAYgtLadtQ096Crx4a2rl4AAAUgNNCI4AA9hsYGIT6yf8NGFGFohUvrzs5meYuNt76cgX2x9SVwP3mrS879FCk2sZXGHzPUqMXz1yUhM8Yf2ktEqd36/M/iIkW0Gg0SowKQGOWPpKhAXJkWhcQo54UuqmzFig2HXfYRk5kchucWjRYXu2GzM/jgpxL8WCA/AqTXaXDvzGGYNWaQS3mvjcE3Byvx05FanK5uQ1OHFT1WO8w9zuknfgYd/E06RAYbkRgViOuvTMD8iSkI9vcud7Ckph2rN59Ac4dFXCVLWKAR8ZH+8DdqMSgiAGPTo5CWECJu5kJ7Vy+WvXcILQrneW7RaIwc3H/J3PuLzmP15kJxsYPkmCA8eetIxIb5iav6le/za7D++2JxMZ64JQsThseIi/tEi9mKzbkV2HmsHuX1HWjptMLSS6PLYgc4xeZv0iHApENMqB/SB4Xi+isH4cYJSeJD9QmKMIxviq0F+Ejif8KhoIQJt5xSch/hFLqZ7KdLOyLjfgqOSRgGqWFGrLw+GfHBBnF3flWib/9YXOQTBr0Ws8cm4G+LxiA61A9aDYVFr+zED/kSP7yALStmYFKm8o1Zdb4T05/+Du3ck1OKzJRQbFkxEyEB7O/aa2dwuKQJKz4uwNHSFnFzj0SFmPDy/WMxIycBBr1WMfaZX9KExa/tRl1zj7jKazQUhVFDw/H0gmxMGhELg04jboKmDgumP71V8Tybl0/H5KxYcXGf+Wp/JZa8tldc7GBEcig++PPVGBwbJK7qN2iG4OonvsGZc2ZxFSaNiMbmFTOg6aOZSghgsdH4Mb8Gz392FJUNneImHhkaH4yXFo/FhIxo6CWum7douJmVFyQMZ6XRNA2GZkDTrKVFc4qJ4eJkDGeBsWWEbccpN3abdTHZ/Qm7P82A5vdzKDWCweFGLLs6AXHBBrf+XO5itdHYkluFaU9txcbtpbDYaLxw95VIiQl0ayuUZz8+jKYOq1s5L700g5WbjqGtq9etjpdAfz1W3TsOwQHs71peb8af3zuA21Ztx5HSFrf23sj5dgvuf20fHnhjLwrONLnViwUSZb4ITQgKzjTjthd24Mn1B1Fa2+HWhkdc/mvLxe7TtiPnUHLO7FZOABwvb0VeiefrIyU0IcgracQdL27H/a/vRUVDp1sbb+RMbQfuXbMHKzYWoKJBup/eiIbizEKvhQjuCghTOJyWlNAS4xUXb6nBYbGxFplzmxOaYedt0VwSLved0OwABEMzSAkx4NlpiRgZ6+/ev0tA3H/mvklThwWrPj+Kf+8pR3xEAO6blQY/g8atHS9FVW34YvdZEIa49YkCsPNoLb7KrXDbTygPzsnAhIwoUAAOlzbhvjW78a/d5bD02t3a+iJ2msb3eTV46M19+Peecre+OX87x53VL/LZrrNY+flRtHRYfD6PuG/9IeJziM8HiX36S2w2Bht+LnU7Ly9dFhu+PVAFO8247etJfsirwZ/+kYvcoga34/oq7V1WfPBDCR54fS8Onj7vdi5vxGdbT6NhdwQ495Oz1sDFwXiLyulusnX87ANnG2d8jd/X6YoK2nGxNr5dcogRL85JRmqESdSzgUlzhxWPvXMA1U2duHP6UKQPChU3cdBro7HlQCVqW7rFVWjttOKFz47CrhBSnTg8GotmDAMBkFvUgHte3YUTla3s9e0HGEJQXm/GsvcOYtOusyBKkft+gmEIvjlQhT0n6sVVvzmOlDWjsEI+lMAQgr1F9TjX1CWukoUhBB9tO4O7V+9Ceb1ZcTDGF2iG4EhZMx57+wBOVraJqz3is2IbFwJMDQdMFKt4GJoG4VxK9lOo2ITCt3d+511L13gca50xnLUmzIEL9dPg4Umxl1xM7Zfgz+8egFGvxXOLRiPEX/7vLzjThE93lrmU0QzBl3srUKEQ8/A36nDX1KGIDjWhosGM5z4+jPpW+fjThdBttePVzYXYe6JBXHXReE8iWP5bwk4T7DpehwYP1/RUdTvySprExZIQQrDtcC1e/tdxcVW/UVbXgRUf5aO22f1hrYTPMTajBlgQB8yOAnQUm4DLEIaNjXHbNLfNfrIxMjthhS9nt51t7YL2fDs7IbATsHUg+Mu0RIxPCnLr06UnlKyEB/th9rgk/G5yKq4fm4ShCaFubaSkqKoDxTXtmDgiBn++NdutXij/+PY0Ss4540qtXb34aEcZuqy0W1tebpqUgrkTkmC1MXj07YMoKG1xayMWk1GPySPjcM+sdCxfOBr3zx6OqaMS4G/Su7UVy9n6TvzPRwVoMltcfjsAYCTa8zIuIwafPDPVIW8+PAm3TElFWJDJra1Q8s80o8tqdzmX0nkIKBBKfF0vUCi4n0MgbH8k9usH6bTYsOVgFewM3M4rFBtNsP6HErf9paS+tQd//eQI6tssbscRS3CAEbPHJeGheZlYvnA0lswejpxhUdDptG5txbLrRAOWrT+Ejh6bWx/kRENRgK9i1AI3xlKYFUWB8sL9BJewC4ZN8yAMAeUo52Jrjjau5RTDQEsIXpqdhHFJgawrLNGnS0mUGBofiJcXj8U7j07Chievxv61c/HJ09ciK0XexQSAzh4b8s80gqKAhdem4qoR8nNgzd02PPbOfhAQUBTw8fYzOFHRKm7mIDTAgBfuGQM/kw7rfyjG/iJlS0qroTAuPRJ7X70BXy6fjlfuH4tH54/AqnvHYNP/TMWBtfMwPSfOY/rNqao2rP53IcD1k+ICJEp7RYeaMDMnwSG3X5OKtx+ZhO+en4WIYKO4uQOaISiqanW9VuJGEoiv7YWIJyjB79DfsrOwDiU17eJTSlJwpgm5RQ1uxxAKAKzcdMzjMQ06DRZOTUXeGzfioyeuxnOLcvDo/BFYee8Y/PjCddi26nqkxgV6HIndXViPbw5WsfeHF+KzKypkQYIGN8drYdJwK2+I3E8+9qbkfjpcV24klAjcUsIQaCiCO3IiMXZQoPj0A4ZZoxOw6t6xiFHIX7LaaFSeZ13JkAADHpiTgbBA+X/kU1Xt+LHgHIqq2vDKFyfE1Q4C/fR4ZclYBPnpUV5vxsafS8VNXAgJMOCJW7Ow9e/XITlG+prERfjj82em4dm7chAeJN9HANi0uwIHTjeKi30mMTIQ8ycli4tdUHLhBzJWG401CvlzUqz+dyF67Yy42MHB4vP4dMdZcbELseF+eG3pBLzx4ETZ+yAzOQy7X5mLP8wcCpPCkmJWG41PtpeizkuXVONmw/kgFAHmxekwK1oHLWEVEx8bY+zcJzea6dgWxNxcR055ZegcRWUYBhmRJiwYGQmjVuN2/ktWPCFuT4CxwyKRPsiLTH3CWhrTr4jHjNFx4loHnRYbvj1UjRc3HYOlV3qZY4oCZuTEYVp2PGia4Lu8alQ3ygeOdVoKv79mMB6eO8Kt/1Ky5Lp0LJmdBqNe/oY1d9vw1YEqWHtp576ekDiXTkMhKkR5QCk1Nsh1P09InOeCxRPi9v0gPxXU4lSlsmUl5nBZC/KLG92OBQLY7Qze+s8p8S4uBPnp8ezCHCyYMthtf7GY9Fo8s+AKXDNSOWfw6NlW5BU3ue0vJRdksQGAQQMsSDZgeLDG4UoynDvpcE/5kVPhaCdX7nBjRaOfhCHQAnj9xlRE+OvEpx1w6LQapMQoJ2ZSAnPdZNDilcXjEMol0YohBPjpcC12HJNfsSAs0Igl12UgJMCAbqsd+4rOKz6lo0L88MiNmfA3enc99DoNls4ZjoxEeYXNEIKiyla0dsonDHuDjWZQ3yIfGJ81Jh467QXf7pcdNjuD97exMTMp5BzALosN3xyqBi0xIn623oxiDy7ojNHxmDM2UVwsS0SQEWv/OB4hAfIzVKw2GnuKvBvd7pcrraWAZZn+SAvWSLufAuXmGEHlth1Kjt+mCRiGRpBBg1duSIHpArKPLzc6BVOTxOh1GkQFu1okgSY93n5kEgJN0oqmqcOCHqu0tQYAf5o3HOMz2EUDOntsOOTBJXzy1iyfp/sE+enx0NwR4mIXCstbca5Z3lJUwmqjUdFgxsc7yrAlV3pp54ggI2tl/gbJK2lESbW8Epo7QVr5EALsO1nvCH8IKaxoVXyIBJh0WHjNEATI3JdyRIf4YekNGeJiF7YerEa3lZ2WpUS/aQ1/HYU/Zvgj0giXZF3exRTG3YTup9MNdbqfFAFmDAnp9/XUeu0M8sua8fYPZ8RVvzoNrT04XS2fr6PXaiRdrUkjYnDTpCSPwVcx12TH4oHZzpuouLrdMUFZitAAAxZMSRUXe8XccYmyMRYAMPfYcKamQ1wsSX5xExa9ugvLNxTggXV78YfVu3Df2j1YseGwZP8jgo1YvnAUxgyNFFcNeOw0g+3H63C+XXo+7MjBYfj7ojFIjZWOlZacMyP3lOtAkp1mUFTVik5uzqcUYYEGTBwuP7ilxJ1ThyJcIXZ8vt2C0lrP90q/KTYASAnSYV6yHzTc6/KID+6nsDw6QIclE2Jh7AdrjSEEHT02fLDjLMb+93eYv2oXPtqhHCD/JSEEsPTSeGvraRQr/HOHBRkwc3SCuBj+Rh3um5mOhEjvLamoEBNe+MMYl2DtgWJla+3K9EjF4K4SRr0WV2Uq3+j7i8+LiySpa+3Gd3k1eOs/p7F5byV+PlKH4+WtbnFEjYbCVZnR+OrZmbhrmnJgeqDSabHj20PVsgnW91+XjtgwP8ybID3oYqcZfPiTqxHAMAQtHsIGV2XF9Pn3DvE3YESy8gIGOws9u6Psuiz9KDMS/ZAVbgDDEMfMKHamFOEyOASfNBxC06yrqtMAT09LQoif3u3Y3goDoKKpG5/lVmPx23nIefJ7LP/0OBo7rGy/GOK2T3+KRCzTIU0dvdiaX4PNuZX4fE85Vm06hhuf24Z1XxfBzhC39rwsu2UkQgONbucCReGKIRG4e2a62z5SotVq8PtrUpESG+xyDLNFOUcoNszf7by+SEKE8jxXSy/jaCuu81X0Og3uuDYVD80dAa2GAk2k8zbE+4lF3L4/RHwOV3FvfyGy7WidSz6jUNIGhWDC8GjodFpcPTIOUaEmtzYEwJGyFuw60eA4pp0Adc09bu2EkjEozK0v3gqlYfMjxccUSk8v7bafWC7cJBIRoNdgcWaQiwsqTPFgJ8E7XVLCsMm9vOV2y8gIjE1SDqIrUd9mwaotp/DwPwvw3xuPYNuxOlh7aUd/eLf316K0tgNPrj+EJa/vxUNv5mL15hMoKFXO9L5pYjJu8+AG3n99OmZJWHRihsQF4b7r0vv8RL1YNLR5N4zvDb12Bhu3l+HBN3Nx/+t78fH2Mlht8rHGgUivjZadEaChKEzOjEEitwbamKERyFCYqvfipmOwKQwq/dLUeDHlq98VGwAMDtHj4VFhIveTUyhSbim3um5UgA43Z7ETsH3FYqOxdusZTFzxM97bVoYTlW1Ol9cR82Ol3ya0XWQ0FIVbJqdg7QPj4edBEQWadFi9ZDxCA6VHSXneWDrRZa23S4Xk6L4/zORo7+rFiYpWPP7uAbz6b9/yuC53vj1Ug7I66dCGv1GHG8YlwcCl4QT66XHHtUPEzRycrGxF7ilBqKAv/6D9yDAPa+3hYik2AJiY4IdBgVqRYuGScB0joJwFRRhoAdycFYmEEOV/TDHNnb34/EA1bl6Tize+L3Ek/fIr7AoHMhwW4q9osXmCAhAeZMSkETH4r/mZeHnxOMe6aJ4IMOkwKjVCXOzClWnSQfT4cGVl58vEaCmkRteEeDuCFhlswuTMGIeMz4jCiKRQxcEJAFiz+QS27JceNR1odFns2KgQR85KCcMk0cyVeROSkCyTbtRtpfHtoSpYbTS0GgoxocrxXKVBME8QAnQpZAcA8GrRUp8Vm9nLVySEmbSYkRwIDfciFjf3U+AWEpogzE+D2cPDPU7D4WEIwa7TTVi28Rie+bQQp2s6BK4mt8SR6FxsfI9dLulSJdBfjxULc/D+41PwlztGyeap9TeZyfKuCAAcKm5ET6/8SJgSll4ae04qB3zTB3l+CgPAlcMi8c/Hpzjk/cfYz/f+azLuuy5NUUG+tOm4V27M5c7h0iacqpJXLs0dFix9Yx8Wr93jkD/9Xy7stLS7SQjB3pMNqGnqgk6rQUyo++i8kIPFjYr5kEq0dVlxvFx++h8AZKd4XtXYZ8W2r6EX606YQXtw57QUMC0lEFF+WsG8UXf3k7embs+JQZyXq3YQArz4TTEWv5uP3acbna6u6Jgu7qcg8Ve55xeXUakRSJGZigQAXT12nK5p89pK6y8yEkMVc9Q6LXZ8+JO8FaDEd/k1MHfLP4WD/PTIGaJsafIY9FpEBpscEhvuj7SEEFybHYfn/zAGVyuseFvRYMb3+TXi4gGFnSbYfaIeDW3yeWZnajuwZX+lmyhZ5cU17cg/0wSthsLwpDDFB0hDaw92Fconhivx2c5ydFrk7xV/ow6jh3q+V3xWbIQh2FbVg1cPt6OxRzkgGxuow/gEf+dUK4f7yS7/zbuKCSEG/H60cjoAANgZgkNnW3HT2v14f0eF2zE9uZ8M07enSH9iNGiw/I4c2eA9Qwg27S7H7l94/bAAow7ZHtb33/DzGcUpV1I0dVjw/g8l4mIXhiUEe3QlvcGo12LuePk18xnCumkDmdZOK745UCUu7hfe3VoMm51BdkoY4iPkQxc9vXb8a3e54sNMiooGM97ZqjxVa85Y1/dwyOGzYgNhl/HeXdODl/JaUNWhfKMsyg6XcD+FCojB0qsSoPfgghJC8Na2s3jik+M4WdMueEuVd+4nuQSUGs+E4dEuybFiWsxW/P2TI2jtdL796WITYNJhSpb0+wF4yurMeGfraa8yv8HlQW3cXobDZfKjvhQF5AyJQLSHuE1/YKcZnFewZAYCW/NqUFrn/j6D/uB4eQt+OnIOg6ICka4QwCcE2Ha0Fl/urxBXydLUYcGKDYdd3ngmRqelFB9cQuTvYjkEibQnG614alcDSlrkE/bC/HSYlxHq4hbyVhZhCIZEmJDtYYaB1cbg3vWHse7HUtS29AjcTO/dz0uNB2/IUIwrnahoxdMf5IuLLxoaDYWp2XGIi/AXVzmw0wze3noK6746Ka6SZP33xXjh06NuybNCQgMMuP2aVEWF6gt9nZo1EKAZgpWfHwXxECbqKwwhWPnZMei1FJb9Lktc7UJ7Vy+WvXsIW3I9KzerjcZfNxzG1kPV4ioXJmREY1yad+8N9vluIpw7yltDzd12rD7YiJNN0tM2AGBOWigoOBUPwzBgCAEIgwkpIYhSSFGobbXgkQ3HsK+4mUvq5ZTXZeR+ShERbMLdM4YprnzxfX4NtuRWsr/VL8DwpFDcqTDsD+5p/PIXhVjy+h7sOF6HmqYuh+Ky2mjUNndjz4l6PPLWfvzv/yvw2PfZVyb2y3SnupZubNpTjn8quL0UxSbvXqp0dNuws7AeW/OqPcp3+TU4c841neOLveVokpk+1V9UNnZix/E6ZKeG465pQ8XVLjCEYOmbuXj6gzwcLG7E+bYeRz5ct9WO8gYzfiiowV0v78Snu84qxr4NOg1umpisuLSXEIr4qN6/Le/CusOtIneSIClIh2UTopAV7X7i1h47ln19Fifru1wmxwcZNHhp/jCMT5G2XApr2rHq6xLknW1xjqjS3Ov5eAUn875RXsk5IM78m5SYIBS8cZOzrp+JWLBRXORgfEYU3n/8asSG+aG+tQd3r96FfJmlmCkKGJcehfWPTUF8uLwlxdPe1Yv71u7BzuPygdvmTXeJi1ww99hw39o92H5U5uWxHBSA0CAjhsYFISbUD35GHSy9NBrbe1Baa0az2eIxXTArJQyfPzPNZdAir6QJ963dLbsU9PDEUPxucgrAhSca2y1o6+xFdWMXSs61o0XBleFXRFk4dQiaOiyY+tRW2fOAe53hFIXBCF/Zsr8Si9fuERf3Ca2GwrJbRuKp27IBbvmne9bslr3249KjMHmE8qsZhXybVy25goeGovCHGcPwwt1j0NRhwb2rd+NwWbO4mQsaLkVkSFwQIoJNMOg06LTYUNfcjdI6s+LiDzwzcuLxzqOTvc4S8F2xne3CGwXNDsXhTOEgiPHX4rXZiYgNdM0zoRmCf+TWYsOhepf2CSEGfPnHUZJvby86Z8afPjqG6uYu13PR3EohgpVBhMcUKjg5LhXFBgBb86qx6JVd4mYOKAq4e0YaVi8ZJ65yoz8UGwA0tltw+6rtOHZW/sUfF0pEkBFf/GW624CFJ8VGiZZvIsT7Ue7IYBO2vzQHCRH+A0KxPX5zFp65/QoAwM7jdVi6bh8aZSy2nS/PQWZymLhYlv8crMa9a3aLiwHu3Z8bn7wWwxKCseNYHR58U/68/UFKdCAOvn4TdFp3PSGHz3Y5n67h6vqxZbUdvXh1Tx1aelyDy1oNheRQIwxailNErIV159hYSaVW1dyNv311CtXN3Y5z8crLORjAfQon0iu5n8K739v/hF+AOWMTseBq+elShAAf/lSCry/SSJcUkcFGPLPgCgyJk19H7UKICjFh+cIcZPnwj8ZD+PfYcuLtpdRqKNw3Kw0JCjHEywkiuI1tNIMdx+rQJPNW+ylZMRiZEg4NRXkt12bHIiNROrexrK4D+7jl46deEYenbsv2OOOlL1AUm4b0z8en+KTU0BfFBsFr8oSjjryyOlRtxtsH6t3ckJyEQIT7aV1cxblZ7ikejWYrntl0EgVnWwXH5ZUWew6nYhXOPXUqPwfe3vW/Mo/fnImkKPncNgB4/tMjF5TR7QsURWHaqHj838MTvc4v85ah8cFY88B43Do5BRqJh9rFYv6kZDxy08Bak413tto6e/HNwSq3/zlwy13dPSNNXOwRf6Me88YlSi6HRQjw3venHQm9i6YPxRtLJyJNYaS0LwyLD8HaB8YjK8X3B6DPio2N+TutJHapDud3mmbwn1Mt+CDPNQ8rPsQIP53GodSmpYcj0OQaOO+lGTz44VEcKmtxHFt4Loc43FBWhAnALgivifv1uWQYEheMRdOHKM66OFtnxlvfnmZXNvgF0GoojE2Lwhf/Ox23Tk5R7Ju3jBkWic+fmYbZYxPh5+UqvBeKTqvBgzcMx6v3j/d65d/LAsGU56/2V8pOWRuRFOpVQqsYnZbCNdlxssH609Xt+JYbxdRpNbhhXCLWPzYZ2YN9V0JS3DZlMHa+PAfj0qP6tPKxz3u4un7ExTVkLSg2/vXZkfMoqHHm02g1FK6ID3S0u3mUq7VmtTNYvbUUJ6o7uOMK3E8+pYPPU7vM3U8xWg2F+RNTMCxB3vUjwK/y4t/QQAPW/pF9IceEjGiv5ukJ8TPqMGZYJFYvGYfNy6cjJSbwoj9jIoKMyEgMwfyJyVj/2GSsuDPH535fDhDCDva8+U2RuArgAv1TsmKRoJBMq0TOkAiMVLCW1mw+4ZLTmJkchi9XzMTyhaMwcnA4DHrf1EtEsBETMqLx7qOTse7BiYoZA57wefDg65IOrNnf4KJYeEVEGH7UklVukwcH46+zByOEm36RX9WBez88jjA/HT68JxupUc54x48nzuPpzwrR0W1zdz8Fx3Qpd1ht0qOfbttgv6dEB6Fg3cUbPLhLYTAgLSEYj9yYiTCJmMS/9pTjKw+xtKFxQfjrXaPFxQA3hL7uqyIUVsrPtdv45DXiIq9p7bRiX1ED8kuasPdkA05UtMImMb9Qp6UwPDEUV6ZFYuLwGEzJjPE6Abe0tgPrvi5STNTkSYt3Pgg0FIXYcD/4m3SIC/NHQqQ/UqKDZP+5OntsePmLQrR1yZ/nT/NG9Kt7dbC4Eeu+llZCvkJR7MrE6QkheHWz9FvIjHoNHp47HKMvIJ1m25Fz+HCb9FQ6P4MWT96ajTTRA5kQoLqxE7lF55Ff2oTdhfUobzCDkcgnNeo1GJEchknDozE5MxY5QyIkV4r2Fd8VW3E71uTWC5SZ02pyKjbWyqIIwcp5qZiZwZrCHT12XPXSflydFoaVN6ezi0kC6OixYeJzO2HtpV2PxZ+Dey2fr6OfLvyCik1pAjBFsaa7lNXCEAI77flyKCWz2mlGcY6/0r7eQjMENjuDti4rSmo6YO6x4XBZM7KSwxAaYEDaoGBEBJmg01I+uxGE+w0U/gQHYvdYQ1GQCAnJYqcZxfPoNOw6rP2Ft9fXW/i/X+qFKzx67YX9DZ76rNOygw1SEAA0zcBmZ0AzBAdOn0dnjx0lte0YPSQCASY90gaFIMCog16ncbueF4LPiu2r021Yva/e1RXklBlhOKuKOBNoA/QUtvxxFCI5C2XM3/bgtivj8MT1Q6DTUGjrtuHRDUeRW9zs5tJCmKPmZrGJLDUesZX2K1hsKioqvy6+PU7BBS0F1pLDBRW6o4Jyc48da7dVOPTKqMRgRAUZoNNQYAjBf47UOUZAxUqLPz7DK0zBdxelpqSaxXXi7yoqKgMOnxUbn8fmtNgkvovmb+4va0XZeXYO3w3Z0ciMZxe0azL34qPdlbBYadEx5D77YfTTU72Kisplj8+KDdycT9ZqYoUh3HeanQPKu6W8QjrfbsGWw/WgGYLBkf5IjfIHAbBhbyVKG8wO685xTIFr61Bq3DkkY2pCK8yTReapXkVF5bLHZ8VGCP/eUIHL6Qjusy8+Zri0DKEcKGtBo7kXiRF+CPHXo6SuE+/+fNahvByKkd9HvAQRdw5nR4S98oCoracVQFVUVC5vfFZswyJMLm6m41PkfrqsWMsQnKzpQE1LD0w6DQxaCiu3FKHXxo6Cio/FLo3kPGZ/u5+jh/V9+FtFReXSx2fFlhXrj1lDQ6EhbHKupPvJTbtyWnbsjISvD9ciwKjDqVozztSbQbgEX4dCFI+s9tX9lPmuoSikDwrF4/MzRQ1UVFQGEj4rNgB4ZEoCbr0iCoPDjNLup2gZIV7BfZl3Dp1WO7YVNqChtcfV1RS5n/wx+8v9jAo2Ye6EJLy+dAIiglVXVEVlIONzHhuPjSaw2Bk281zyCERyUm5YgB49vbRjcUJHE5e2gi8Sx+gLWg0Fk0ELk0F3QQmLKioqlz59VmwqKioqlyp9ckVVVFRULmVUxaaiojLgUBWbiorKgENVbCoqKgMOVbGpqKgMOP4/wQ3j4e6IVDQAAAAASUVORK5CYII=" alt="RYOBI LAO" style="height:30px;width:auto;">
+        </div>
+        <div class="addr">Viengvang Tower, 15 Rue Bourichane,<br>Vientiane, Lao PDR<br>TEL: +856 20 5593 6038<br>info@ryobilao.com</div>
+      </div>
+      <div class="fb">
+        <b data-i="ft_s">サービス</b>
+        <a href="#services" data-i="ft_s1">サービス一覧</a>
+        <a href="#flow" data-i="ft_s2">ご依頼の流れ</a>
+        <a href="#cases" data-i="ft_s3">導入事例</a>
+        <a href="#contact" data-i="ft_s4">無料相談・お見積り</a>
+      </div>
+      <div class="fb">
+        <b data-i="ft_c">企業情報</b>
+        <a href="#company" data-i="ft_c1">会社情報</a>
+        <a href="#strength" data-i="ft_c2">選ばれる理由</a>
+        <a href="https://www.ryobilao.com/" target="_blank" rel="noopener" data-i="ft_c3">Ryobi Lao 公式サイト ↗</a>
+        <a href="https://www.facebook.com/ryobilao" target="_blank" rel="noopener" data-i="ft_c4">公式Facebook ↗</a>
+      </div>
+    </div>
+    <div class="f">
+      <div>© 2026 Ryobi Lao Co., Ltd. All Rights Reserved.</div>
+      <div data-i="ft">両備グループ | Ryobi Systems Group</div>
+    </div>
+  </div>
+</footer>
+
+<!-- service detail modal -->
+<div class="ovl" id="ovl"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------- i18n ---------------- */
+const I={
+ ja:{n_s:"サービス",n_st:"選ばれる理由",n_f:"ご依頼の流れ",n_ca:"導入事例",n_co:"会社情報",n_c:"無料相談",
+ h_eb:"ビエンチャン発・日系ITカンパニー",h_t1:"ラオスのビジネスに、",h_t2:"日本品質のIT",h_t3:"を。",
+ h_p:"システム開発、kintone、AI活用、ITサポートまで。日本語・ラオス語・タイ語のトリリンガルSEチームが、要件定義から保守運用までワンストップで伴走します。",
+ h_b1:"無料相談・お見積り",h_b2:"サービスを見る",h_s1:"日・ラオス・タイ語対応",h_s2:"日本本社(両備システムズ)と連携",h_s3:"開発から保守・教育まで",
+ s_h:"サービス一覧",s_p:"マッチングではなく、当社のSEが直接ご対応。すべてのサービスで日本語・ラオス語の窓口をご用意しています。",
+ w_h:"選ばれる3つの理由",
+ w1_t:"トリリンガルSEチーム",w1_p:"日本語・ラオス語・タイ語を話すエンジニアが在籍。日本本社との会議も、現地スタッフへの説明も、通訳を挟まず直接対応します。",
+ w2_t:"日本品質 × 現地価格",w2_p:"両備システムズ(日本・岡山)の開発標準に基づく設計・テスト工程を、ラオスの現地コストでご提供します。",
+ w3_t:"政府・国際機関の実績",w3_p:"日本政府機関(METI・JICA等)やラオス政府向けプロジェクトの経験を持つチームが、企業のDXにも同じ品質で取り組みます。",
+ f_h:"ご依頼の流れ",f_p:"初回のご相談からお見積りまでは無料です。まずはお気軽にご連絡ください。",
+ f1_t:"お問い合わせ",f1_p:"フォーム・メール・WhatsAppで受付",f2_t:"ヒアリング",f2_p:"業務課題を訪問またはオンラインで確認",f3_t:"ご提案・お見積り",f3_p:"最適な構成と費用をご提示(無料)",f4_t:"ご契約・開発",f4_p:"進捗を定例で共有しながら開発",f5_t:"納品・保守",f5_p:"トレーニングと保守で定着まで支援",
+ c_h:"導入イメージ・事例",c_p:"※ 掲載内容はサービス導入イメージの例です。",
+ c1_g:"物流業",c1_t:"配送進捗の見える化アプリ",c1_p:"紙とチャットで管理していた配送案件をkintoneに集約。ドライバーはスマホで状況を入力し、事務所はリアルタイムで把握。",c1_r:"▶ 電話確認の手間を大幅削減、日次報告を自動化",
+ c2_g:"日系製造業",c2_t:"日本本社との開発ブリッジ",c2_p:"トリリンガルSEが本社定例に参加し、仕様のすれ違いを解消。現地スタッフへの落とし込みもラオス語で直接実施。",c2_r:"▶ 手戻りの削減と、現地チームの立ち上げを両立",
+ c3_g:"サービス業",c3_t:"AIによる日報の自動要約",c3_p:"ラオス語・日本語が混在する店舗日報をAIが要約・翻訳してkintoneに蓄積。マネージャーは要点だけを毎朝確認。",c3_r:"▶ 報告確認の時間を短縮し、多言語の壁を解消",
+ co_h:"会社情報",co1:"会社名",co6:"設立",co6v:"2019年1月14日",co7:"代表者",co7v:"小野田 吉孝(Onoda Yoshitaka)",co8:"従業員数",co8v:"22名(日本人・ラオス人SE)",co9:"主要実績分野",co9v:"日本政府機関(METI・JICA等)関連事業、ラオス政府向け提案、日系・ローカル企業のDX支援",co2:"所在地",co2v:"Viengvang Tower, 15 Rue Bourichane, ビエンチャン特別市, ラオス人民民主共和国",co3:"親会社",co3v:"株式会社両備システムズ(日本・岡山)",co4:"事業内容",co4v:"システム開発、政府・公共機関向けソリューション(電子政府/MRV/観光DX)、kintone/Wagby導入、ITサポート、IT人材、DXコンサルティング",co5:"対応言語",co5v:"日本語・ラオス語・タイ語・英語",
+ co_m1:"「ラオスと日本のあいだに、確かなITの橋を。」",co_m2:"私たちは、ラオスで働く企業・団体の皆さまが安心してITを活用できるよう、言語の壁と品質の壁を取り除くことを使命としています。小さなご相談から大規模開発まで、同じ誠実さでお応えします。",
+ ct_h:"無料相談・お見積り",ct_p:"2営業日以内に、日本語またはラオス語でご返信します。",ct_co:"会社名",ct_nm:"ご担当者名",ct_ml:"メールアドレス / WhatsApp",ct_sv:"ご興味のあるサービス",ct_dt:"ご相談内容",ct_send:"送信する(無料)",ct_alt:"お急ぎの場合: +856 20 5593 6038 / info@ryobilao.com",req:"必須",req2:"必須",req3:"必須",
+ ct_done:"お問い合わせを受け付けました(デモ)",ft:"両備グループ | Ryobi Systems Group",srch:"サイト内検索",
+ ft_s:"サービス",ft_s1:"サービス一覧",ft_s2:"ご依頼の流れ",ft_s3:"導入事例",ft_s4:"無料相談・お見積り",
+ ft_c:"企業情報",ft_c1:"会社情報",ft_c2:"選ばれる理由",ft_c3:"Ryobi Lao 公式サイト ↗",ft_c4:"公式Facebook ↗",fb_t:"最新の活動・事例はFacebookで発信中",fb_p:"導入事例、社内の様子、採用情報などを日本語・ラオス語で更新しています。フォローして最新情報を受け取ってください。",fb_b:"Facebookページをフォロー",ct_fb:"📘 Facebookメッセンジャーでも受付中",
+ note:"※ 本ページはプロトタイプ(デモ)です。掲載内容・事例は例示です。",
+ m_issue:"こんな課題に",m_inc:"提供内容",m_cta:"このサービスについて相談する",m_x:"閉じる",sel:"選択してください"},
+ lo:{n_s:"ບໍລິການ",n_st:"ຈຸດເດັ່ນ",n_f:"ຂັ້ນຕອນ",n_ca:"ຕົວຢ່າງ",n_co:"ຂໍ້ມູນບໍລິສັດ",n_c:"ປຶກສາຟຣີ",
+ h_eb:"ບໍລິສັດ IT ຍີ່ປຸ່ນ ໃນນະຄອນຫຼວງວຽງຈັນ",h_t1:"ນຳ IT ຄຸນນະພາບຍີ່ປຸ່ນ ",h_t2:"ສູ່ທຸລະກິດຂອງທ່ານ",h_t3:" ໃນລາວ",
+ h_p:"ພັດທະນາລະບົບ, kintone, AI, ແລະ IT Support — ທີມ SE 3 ພາສາ (ຍີ່ປຸ່ນ-ລາວ-ໄທ) ດູແລແບບ One-stop ຕັ້ງແຕ່ອອກແບບ ຈົນເຖິງບຳລຸງຮັກສາ.",
+ h_b1:"ປຶກສາ-ຂໍລາຄາ ຟຣີ",h_b2:"ເບິ່ງບໍລິການ",h_s1:"ຮອງຮັບ ຍີ່ປຸ່ນ-ລາວ-ໄທ",h_s2:"ເຊື່ອມກັບ HQ ຍີ່ປຸ່ນ (Ryobi Systems)",h_s3:"ຈາກພັດທະນາ ຮອດບຳລຸງຮັກສາ-ຝຶກອົບຮົມ",
+ s_h:"ບໍລິການຂອງພວກເຮົາ",s_p:"ບໍ່ແມ່ນ Platform Matching — SE ຂອງພວກເຮົາຮັບຜິດຊອບໂດຍກົງ. ທຸກບໍລິການມີຊ່ອງທາງຕິດຕໍ່ພາສາລາວ ແລະ ຍີ່ປຸ່ນ.",
+ w_h:"3 ເຫດຜົນທີ່ລູກຄ້າເລືອກເຮົາ",
+ w1_t:"ທີມ SE 3 ພາສາ",w1_p:"ມີວິສະວະກອນທີ່ເວົ້າ ຍີ່ປຸ່ນ-ລາວ-ໄທ ປະຊຸມກັບ HQ ຍີ່ປຸ່ນ ຫຼື ອະທິບາຍໃຫ້ພະນັກງານທ້ອງຖິ່ນ ໄດ້ໂດຍບໍ່ຕ້ອງມີລ່າມ.",
+ w2_t:"ຄຸນນະພາບຍີ່ປຸ່ນ × ລາຄາທ້ອງຖິ່ນ",w2_p:"ອອກແບບ-ທົດສອບຕາມມາດຕະຖານ Ryobi Systems (ຍີ່ປຸ່ນ) ໃນຕົ້ນທຶນທ້ອງຖິ່ນລາວ.",
+ w3_t:"ຜົນງານກັບພາກລັດ ແລະ ອົງການສາກົນ",w3_p:"ທີມທີ່ມີປະສົບການໂຄງການກັບອົງການລັດຍີ່ປຸ່ນ (METI, JICA) ແລະ ລັດຖະບານລາວ ນຳຄຸນນະພາບດຽວກັນມາສູ່ DX ຂອງທຸລະກິດ.",
+ f_h:"ຂັ້ນຕອນການສั่งຊື້",f_p:"ປຶກສາ ແລະ ຂໍລາຄາຄັ້ງທຳອິດ ຟຣີ — ຕິດຕໍ່ຫາເຮົາໄດ້ເລີຍ.",
+ f1_t:"ຕິດຕໍ່ຫາເຮົາ",f1_p:"ຜ່ານຟອມ, Email ຫຼື WhatsApp",f2_t:"ຮັບຟັງຄວາມຕ້ອງການ",f2_p:"ລົງພື້ນທີ່ ຫຼື ອອນລາຍ",f3_t:"ສະເໜີ-ໃບລາຄາ",f3_p:"ສະເໜີແນວທາງ ແລະ ຄ່າໃຊ້ຈ່າຍ (ຟຣີ)",f4_t:"ເຊັນສັນຍາ-ພັດທະນາ",f4_p:"ລາຍງານຄວາມຄືບໜ້າເປັນປະຈຳ",f5_t:"ສົ່ງມອບ-ບຳລຸງຮັກສາ",f5_p:"ຝຶກອົບຮົມ ແລະ ດູແລຫຼັງສົ່ງມອບ",
+ c_h:"ຕົວຢ່າງການນຳໃຊ້",c_p:"※ ເນື້ອໃນເປັນຕົວຢ່າງພາບການນຳໃຊ້ບໍລິການ.",
+ c1_g:"ຂົນສົ່ງ",c1_t:"ແອັບຕິດຕາມການຈັດສົ່ງ",c1_p:"ລວມວຽກຈັດສົ່ງທີ່ເຄີຍໃຊ້ເຈ້ຍ-ແຊັດ ເຂົ້າ kintone. ຄົນຂັບປ້ອນຜ່ານມືຖື ຫ້ອງການເຫັນ Real-time.",c1_r:"▶ ຫຼຸດການໂທຖາມ ແລະ ສ້າງລາຍງານປະຈຳວັນອັດຕະໂນມັດ",
+ c2_g:"ໂຮງງານຍີ່ປຸ່ນ",c2_t:"Bridge SE ເຊື່ອມກັບ HQ ຍີ່ປຸ່ນ",c2_p:"SE 3 ພາສາ ເຂົ້າປະຊຸມ HQ ແກ້ບັນຫາຄວາມເຂົ້າໃຈຜິດຂອງ Spec ແລະ ຖ່າຍທອດໃຫ້ພະນັກງານລາວໂດຍກົງ.",c2_r:"▶ ຫຼຸດວຽກເຮັດຄືນ ແລະ ສ້າງທີມທ້ອງຖິ່ນໄປພ້ອມກັນ",
+ c3_g:"ບໍລິການ",c3_t:"AI ສະຫຼຸບບົດລາຍງານປະຈຳວັນ",c3_p:"AI ສະຫຼຸບ-ແປບົດລາຍງານຮ້ານ ທີ່ປົນລາວ-ຍີ່ປຸ່ນ ເກັບໄວ້ໃນ kintone. ຜູ້ຈັດການອ່ານແຕ່ຈຸດສຳຄັນທຸກເຊົ້າ.",c3_r:"▶ ຫຼຸດເວລາອ່ານລາຍງານ ແລະ ແກ້ກຳແພງພາສາ",
+ co_h:"ຂໍ້ມູນບໍລິສັດ",co1:"ຊື່ບໍລິສັດ",co6:"ສ້າງຕັ້ງ",co6v:"14 ມັງກອນ 2019",co7:"ຜູ້ອຳນວຍການ",co7v:"Onoda Yoshitaka (小野田 吉孝)",co8:"ຈຳນວນພະນັກງານ",co8v:"22 ຄົນ (SE ຍີ່ປຸ່ນ ແລະ ລາວ)",co9:"ຂົງເຂດຜົນງານຫຼັກ",co9v:"ໂຄງການກ່ຽວກັບອົງການລັດຍີ່ປຸ່ນ (METI, JICA), ບົດສະເໜີຕໍ່ລັດຖະບານລາວ, DX ຂອງບໍລິສັດຍີ່ປຸ່ນ-ລາວ",co2:"ທີ່ຕັ້ງ",co2v:"Viengvang Tower, 15 Rue Bourichane, ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ",co3:"ບໍລິສັດແມ່",co3v:"Ryobi Systems Co., Ltd. (ໂອກາຢາມະ, ຍີ່ປຸ່ນ)",co4:"ຂອບເຂດທຸລະກິດ",co4v:"ພັດທະນາລະບົບ, ວິທີແກ້ໄຂສຳລັບພາກລັດ (e-Gov/MRV/ທ່ອງທ່ຽວ), kintone/Wagby, IT Support, ບຸກຄະລາກອນ IT, ທີ່ປຶກສາ DX",co5:"ພາສາ",co5v:"ຍີ່ປຸ່ນ-ລາວ-ໄທ-ອັງກິດ",
+ co_m1:"「ສ້າງຂົວ IT ທີ່ໝັ້ນຄົງ ລະຫວ່າງ ລາວ ແລະ ຍີ່ປຸ່ນ」",co_m2:"ພາລະກິດຂອງເຮົາຄື ລົບກຳແພງພາສາ ແລະ ກຳແພງຄຸນນະພາບ ເພື່ອໃຫ້ທຸກອົງກອນໃນລາວ ນຳໃຊ້ IT ໄດ້ຢ່າງໝັ້ນໃຈ — ຈາກຄຳປຶກສານ້ອຍໆ ຈົນເຖິງໂຄງການໃຫຍ່ ດ້ວຍຄວາມຈິງໃຈດຽວກັນ.",
+ ct_h:"ປຶກສາ-ຂໍລາຄາ ຟຣີ",ct_p:"ຈະຕອບກັບພາຍໃນ 2 ວັນລັດຖະການ ເປັນພາສາລາວ ຫຼື ຍີ່ປຸ່ນ.",ct_co:"ຊື່ບໍລິສັດ",ct_nm:"ຊື່ຜູ້ຕິດຕໍ່",ct_ml:"Email / WhatsApp",ct_sv:"ບໍລິການທີ່ສົນໃຈ",ct_dt:"ເນື້ອໃນທີ່ຕ້ອງການປຶກສາ",ct_send:"ສົ່ງ (ຟຣີ)",ct_alt:"ດ່ວນ: +856 20 5593 6038 / info@ryobilao.com",req:"ຈຳເປັນ",req2:"ຈຳເປັນ",req3:"ຈຳເປັນ",
+ ct_done:"ໄດ້ຮັບຂໍ້ຄວາມແລ້ວ (Demo)",ft:"Ryobi Group | Ryobi Systems Group",srch:"ຄົ້ນຫາໃນເວັບ",
+ ft_s:"ບໍລິການ",ft_s1:"ບໍລິການທັງໝົດ",ft_s2:"ຂັ້ນຕອນ",ft_s3:"ຕົວຢ່າງ",ft_s4:"ປຶກສາ-ຂໍລາຄາ ຟຣີ",
+ ft_c:"ຂໍ້ມູນບໍລິສັດ",ft_c1:"ຂໍ້ມູນບໍລິສັດ",ft_c2:"ຈຸດເດັ່ນ",ft_c3:"ເວັບໄຊທາງການ Ryobi Lao ↗",ft_c4:"Facebook ທາງການ ↗",fb_t:"ຕິດຕາມຜົນງານ ແລະ ຂ່າວສານຫຼ້າສຸດ ທາງ Facebook",fb_p:"ອັບເດດຕົວຢ່າງການນຳໃຊ້, ບັນຍາກາດບໍລິສັດ ແລະ ການຮັບສະໝັກ ເປັນພາສາລາວ-ຍີ່ປຸ່ນ. ກົດຕິດຕາມເພື່ອຮັບຂ່າວສານ.",fb_b:"ຕິດຕາມ Facebook Page",ct_fb:"📘 ຕິດຕໍ່ຜ່ານ Facebook Messenger ໄດ້",
+ note:"※ ໜ້ານີ້ແມ່ນ Prototype (Demo). ເນື້ອໃນ ແລະ ຕົວຢ່າງເປັນການສາທິດ.",
+ m_issue:"ເໝາະກັບບັນຫາແບບນີ້",m_inc:"ສິ່ງທີ່ໃຫ້ບໍລິການ",m_cta:"ປຶກສາກ່ຽວກັບບໍລິການນີ້",m_x:"ປິດ",sel:"ກະລຸນາເລືອກ"},
+ th:{n_s:"บริการ",n_st:"จุดเด่นของเรา",n_f:"ขั้นตอนการใช้บริการ",n_ca:"ตัวอย่างผลงาน",n_co:"ข้อมูลบริษัท",n_c:"ปรึกษาฟรี",
+ h_eb:"บริษัทไอทีสัญชาติญี่ปุ่นในเวียงจันทน์",h_t1:"นำไอทีคุณภาพญี่ปุ่น ",h_t2:"สู่ธุรกิจของคุณ",h_t3:" ในลาวและไทย",
+ h_p:"พัฒนาระบบ, kintone, AI และ IT Support — ทีมวิศวกร 3 ภาษา (ญี่ปุ่น-ลาว-ไทย) ดูแลแบบ One-stop ตั้งแต่ออกแบบจนถึงบำรุงรักษา",
+ h_b1:"ปรึกษา-ขอใบเสนอราคา ฟรี",h_b2:"ดูบริการ",h_s1:"รองรับ ญี่ปุ่น-ลาว-ไทย",h_s2:"เชื่อมโยงกับ HQ ญี่ปุ่น (Ryobi Systems)",h_s3:"ตั้งแต่พัฒนา ถึงบำรุงรักษา-อบรม",
+ s_h:"บริการของเรา",s_p:"ไม่ใช่แพลตฟอร์มจับคู่ — วิศวกรของเราดูแลโดยตรง ทุกบริการมีผู้ติดต่อภาษาญี่ปุ่น ลาว และไทย",
+ w_h:"3 เหตุผลที่ลูกค้าเลือกเรา",
+ w1_t:"ทีม SE 3 ภาษา",w1_p:"มีวิศวกรที่พูดญี่ปุ่น ลาว และไทย ประชุมกับ HQ ญี่ปุ่นหรืออธิบายให้พนักงานท้องถิ่นได้โดยไม่ต้องใช้ล่าม",
+ w2_t:"คุณภาพญี่ปุ่น × ราคาท้องถิ่น",w2_p:"ออกแบบและทดสอบตามมาตรฐาน Ryobi Systems (โอคายามะ ญี่ปุ่น) ในต้นทุนท้องถิ่น",
+ w3_t:"ผลงานกับภาครัฐและองค์กรระหว่างประเทศ",w3_p:"ทีมที่มีประสบการณ์โครงการกับหน่วยงานญี่ปุ่น (METI, JICA) และรัฐบาลลาว นำคุณภาพเดียวกันสู่ DX ของธุรกิจ",
+ f_h:"ขั้นตอนการใช้บริการ",f_p:"ปรึกษาและขอใบเสนอราคาครั้งแรก ฟรี — ติดต่อเราได้เลย",
+ f1_t:"ติดต่อเรา",f1_p:"ผ่านฟอร์ม อีเมล หรือ WhatsApp",f2_t:"รับฟังความต้องการ",f2_p:"เข้าพบหรือออนไลน์",f3_t:"เสนอแผน-ใบเสนอราคา",f3_p:"เสนอแนวทางและค่าใช้จ่าย (ฟรี)",f4_t:"เซ็นสัญญา-พัฒนา",f4_p:"รายงานความคืบหน้าสม่ำเสมอ",f5_t:"ส่งมอบ-ดูแลหลังการขาย",f5_p:"อบรมและบำรุงรักษาจนใช้งานจริง",
+ c_h:"ตัวอย่างการใช้งาน",c_p:"※ เนื้อหาเป็นตัวอย่างภาพการใช้บริการ",
+ c1_g:"โลจิสติกส์",c1_t:"แอปติดตามการจัดส่ง",c1_p:"รวมงานจัดส่งจากกระดาษ-แชท เข้า kintone คนขับกรอกผ่านมือถือ สำนักงานเห็นแบบเรียลไทม์",c1_r:"▶ ลดการโทรถาม สร้างรายงานประจำวันอัตโนมัติ",
+ c2_g:"โรงงานญี่ปุ่น",c2_t:"Bridge SE กับ HQ ญี่ปุ่น",c2_p:"SE 3 ภาษาเข้าประชุม HQ แก้ความเข้าใจผิดของสเปก และถ่ายทอดให้พนักงานท้องถิ่นโดยตรง",c2_r:"▶ ลดงานแก้ไข พร้อมสร้างทีมท้องถิ่น",
+ c3_g:"ธุรกิจบริการ",c3_t:"AI สรุปรายงานประจำวัน",c3_p:"AI สรุป-แปลรายงานร้านที่ปนหลายภาษา เก็บใน kintone ผู้จัดการอ่านแค่ประเด็นสำคัญทุกเช้า",c3_r:"▶ ลดเวลาอ่านรายงาน แก้กำแพงภาษา",
+ co_h:"ข้อมูลบริษัท",co1:"ชื่อบริษัท",co6:"ก่อตั้ง",co6v:"14 มกราคม 2019",co7:"ผู้บริหาร",co7v:"Onoda Yoshitaka (小野田 吉孝)",co8:"จำนวนพนักงาน",co8v:"22 คน (วิศวกรญี่ปุ่นและลาว)",co2:"ที่ตั้ง",co2v:"Viengvang Tower, 15 Rue Bourichane, เวียงจันทน์ สปป.ลาว",co3:"บริษัทแม่",co3v:"Ryobi Systems Co., Ltd. (โอคายามะ ญี่ปุ่น)",co4:"ขอบเขตธุรกิจ",co4v:"พัฒนาระบบ, โซลูชันภาครัฐ (e-Gov/MRV/ท่องเที่ยว), kintone/Wagby, IT Support, บุคลากรไอที, ที่ปรึกษา DX",co9:"ผลงานหลัก",co9v:"โครงการกับหน่วยงานญี่ปุ่น (METI, JICA), ข้อเสนอต่อรัฐบาลลาว, DX ของบริษัทญี่ปุ่นและท้องถิ่น",co5:"ภาษา",co5v:"ญี่ปุ่น-ลาว-ไทย-อังกฤษ",
+ co_m1:'"สะพานไอทีที่มั่นคง ระหว่างลาว ญี่ปุ่น และไทย"',co_m2:"ภารกิจของเราคือขจัดกำแพงภาษาและกำแพงคุณภาพ เพื่อให้ทุกองค์กรใช้ไอทีได้อย่างมั่นใจ — จากคำถามเล็กๆ จนถึงโครงการใหญ่ ด้วยความจริงใจเดียวกัน",
+ ct_h:"ปรึกษา-ขอใบเสนอราคา ฟรี",ct_p:"ตอบกลับภายใน 2 วันทำการ เป็นภาษาญี่ปุ่น ลาว หรือไทย",ct_co:"ชื่อบริษัท",ct_nm:"ชื่อผู้ติดต่อ",ct_ml:"Email / WhatsApp",ct_sv:"บริการที่สนใจ",ct_dt:"เรื่องที่ต้องการปรึกษา",ct_send:"ส่ง (ฟรี)",ct_alt:"ด่วน: +856 20 5593 6038 / info@ryobilao.com",req:"จำเป็น",req2:"จำเป็น",req3:"จำเป็น",
+ ct_done:"ได้รับข้อความแล้ว (Demo)",ft:"Ryobi Group | Ryobi Systems Group",srch:"ค้นหาในเว็บ",
+ ft_s:"บริการ",ft_s1:"บริการทั้งหมด",ft_s2:"ขั้นตอน",ft_s3:"ตัวอย่าง",ft_s4:"ปรึกษา-ใบเสนอราคา ฟรี",
+ ft_c:"ข้อมูลบริษัท",ft_c1:"ข้อมูลบริษัท",ft_c2:"จุดเด่น",ft_c3:"เว็บไซต์ทางการ Ryobi Lao ↗",ft_c4:"Facebook ทางการ ↗",fb_t:"ติดตามผลงานและข่าวสารล่าสุดทาง Facebook",fb_p:"อัปเดตตัวอย่างการใช้งาน บรรยากาศบริษัท และการรับสมัครงาน กดติดตามเพื่อรับข่าวสาร",fb_b:"ติดตามเพจ Facebook",ct_fb:"📘 ติดต่อผ่าน Facebook Messenger ได้",
+ note:"※ หน้านี้เป็น Prototype (Demo) เนื้อหาและตัวอย่างเป็นการสาธิต",
+ m_issue:"เหมาะกับปัญหาแบบนี้",m_inc:"สิ่งที่ให้บริการ",m_cta:"ปรึกษาเกี่ยวกับบริการนี้",m_x:"ปิด",sel:"กรุณาเลือก"},
+ en:{n_s:"Services",n_st:"Why us",n_f:"How it works",n_ca:"Cases",n_co:"Company",n_c:"Free consult",
+ h_eb:"Japanese IT company in Vientiane",h_t1:"Japanese-quality IT, ",h_t2:"for business in Laos",h_t3:".",
+ h_p:"System development, kintone, AI and IT support. Our trilingual (JP-Lao-Thai) engineering team works with you one-stop, from requirements to maintenance.",
+ h_b1:"Free consultation & quote",h_b2:"View services",h_s1:"Japanese / Lao / Thai support",h_s2:"Linked with Ryobi Systems (Japan HQ)",h_s3:"From development to support & training",
+ s_h:"Our services",s_p:"Not a matching platform — our own engineers work with you directly. Every service has Japanese and Lao points of contact.",
+ w_h:"Three reasons clients choose us",
+ w1_t:"Trilingual SE team",w1_p:"Engineers who speak Japanese, Lao and Thai — joining Japan HQ meetings and briefing local staff without interpreters.",
+ w2_t:"Japanese quality × local rates",w2_p:"Design and testing based on Ryobi Systems (Okayama, Japan) standards, delivered at Lao local cost.",
+ w3_t:"Government & int'l track record",w3_p:"A team experienced with Japanese agencies (METI, JICA) and Lao government projects brings the same quality to corporate DX.",
+ f_h:"How it works",f_p:"First consultation and quotation are free — feel free to reach out.",
+ f1_t:"Contact us",f1_p:"Form, email or WhatsApp",f2_t:"Hearing",f2_p:"On-site or online business hearing",f3_t:"Proposal & quote",f3_p:"Best-fit plan and cost (free)",f4_t:"Contract & build",f4_p:"Regular progress reporting",f5_t:"Delivery & support",f5_p:"Training and maintenance until adoption",
+ c_h:"Use cases",c_p:"※ Contents are illustrative examples.",
+ c1_g:"Logistics",c1_t:"Delivery tracking app",c1_p:"Consolidated paper-and-chat delivery management into kintone. Drivers input via phone; the office sees real-time status.",c1_r:"▶ Fewer phone check-ins, automated daily reports",
+ c2_g:"JP manufacturer",c2_t:"Bridge SE with Japan HQ",c2_p:"A trilingual SE joins HQ meetings to eliminate spec misunderstandings, and briefs local staff directly in Lao.",c2_r:"▶ Less rework while building up the local team",
+ c3_g:"Services",c3_t:"AI daily-report summaries",c3_p:"AI summarizes and translates mixed Lao/Japanese shop reports into kintone. Managers read only the key points each morning.",c3_r:"▶ Faster review, no language barrier",
+ co_h:"Company",co1:"Name",co6:"Established",co6v:"January 14, 2019",co7:"Representative",co7v:"Onoda Yoshitaka",co8:"Employees",co8v:"22 (Japanese & Lao engineers)",co9:"Key track record",co9v:"Projects with Japanese agencies (METI, JICA), proposals to the Lao government, DX for Japanese & local companies",co2:"Location",co2v:"Viengvang Tower, 15 Rue Bourichane, Vientiane, Lao PDR",co3:"Parent",co3v:"Ryobi Systems Co., Ltd. (Okayama, Japan)",co4:"Business",co4v:"System development, government & public sector solutions (e-Gov/MRV/tourism DX), kintone/Wagby, IT support, IT staffing, DX consulting",co5:"Languages",co5v:"Japanese / Lao / Thai / English",
+ co_m1:'"A solid IT bridge between Laos and Japan."',co_m2:"Our mission is to remove the language barrier and the quality barrier, so every organization in Laos can use IT with confidence — from small questions to large projects, with the same sincerity.",
+ ct_h:"Free consultation & quote",ct_p:"We reply within 2 business days, in Japanese or Lao.",ct_co:"Company",ct_nm:"Contact person",ct_ml:"Email / WhatsApp",ct_sv:"Service of interest",ct_dt:"What would you like to discuss?",ct_send:"Send (free)",ct_alt:"Urgent: +856 20 5593 6038 / info@ryobilao.com",req:"required",req2:"required",req3:"required",
+ ct_done:"Inquiry received (demo)",ft:"Ryobi Group | Ryobi Systems Group",srch:"Site search",
+ ft_s:"Services",ft_s1:"All services",ft_s2:"How it works",ft_s3:"Cases",ft_s4:"Free consultation & quote",
+ ft_c:"Company",ft_c1:"Company profile",ft_c2:"Why us",ft_c3:"Ryobi Lao official site ↗",ft_c4:"Official Facebook ↗",fb_t:"Follow our latest work on Facebook",fb_p:"We share use cases, company life and recruitment news in Lao and Japanese. Follow us to stay updated.",fb_b:"Follow on Facebook",ct_fb:"📘 Also available via Facebook Messenger",
+ note:"※ This page is a prototype (demo). Contents and cases are illustrative.",
+ m_issue:"Good for challenges like",m_inc:"What's included",m_cta:"Ask about this service",m_x:"Close",sel:"Please select"}
+};
+
+/* ---------------- services ---------------- */
+const S=[
+ {ic:"🏗️",new:0,t:{ja:"SI受託開発",lo:"ພັດທະນາລະບົບ (SI)",en:"Custom development (SI)"},u:{ja:"プロジェクト単位",lo:"ຕໍ່ໂປຣເຈັກ",en:"Per project"},
+  d:{ja:"業務システムをオーダーメイドで開発。日本品質の設計・テスト工程を、現地価格でご提供します。",lo:"ພັດທະນາລະບົບທຸລະກິດຕາມຄວາມຕ້ອງການ ດ້ວຍຄຸນນະພາບຍີ່ປຸ່ນ ໃນລາຄາທ້ອງຖິ່ນ.",en:"Tailor-made business systems with Japanese-standard design and testing, at local rates."},
+  is:{ja:["既製パッケージでは業務に合わない","紙・Excel業務をシステム化したい","古いシステムを刷新したい"],lo:["ໂປຣແກຣມສຳເລັດຮູບບໍ່ຕົງກັບວຽກ","ຢາກປ່ຽນວຽກເຈ້ຍ/Excel ເປັນລະບົບ","ຢາກປ່ຽນລະບົບເກົ່າ"],en:["Off-the-shelf software doesn't fit","Digitize paper/Excel work","Replace a legacy system"]},
+  inc:{ja:["要件定義・基本設計(日本語/ラオス語)","開発・テスト・導入支援","操作マニュアル・トレーニング"],lo:["ອອກແບບຄວາມຕ້ອງການ (ຍີ່ປຸ່ນ/ລາວ)","ພັດທະນາ-ທົດສອບ-ນຳໃຊ້","ຄູ່ມື ແລະ ຝຶກອົບຮົມ"],en:["Requirements & design (JP/Lao)","Build, test, rollout","Manuals & training"]}},
+ {ic:"🏛️",new:1,t:{ja:"政府・公共機関向けソリューション",lo:"ວິທີແກ້ໄຂສຳລັບພາກລັດ",en:"Government & public sector"},u:{ja:"案件・ODA/国際協力",lo:"ໂຄງການ / ODA",en:"Projects / ODA"},
+  d:{ja:"電子政府、行政システム、カーボンクレジット(MRV)、観光DXなど。日本の公共分野とJICA・METI事業の経験を、ラオス政府・国際機関案件に活かします。",lo:"ລັດຖະບານດິຈິຕອນ, ລະບົບບໍລິຫານລັດ, Carbon Credit (MRV), DX ການທ່ອງທ່ຽວ — ນຳປະສົບການໂຄງການ JICA-METI ມາສູ່ພາກລັດລາວ.",en:"e-Government, public administration systems, carbon credit (MRV), tourism DX — bringing JICA/METI project experience to Lao government work."},
+  is:{ja:["行政手続き・データ管理をデジタル化したい","ODA・国際協力案件のICTパートナーが必要","統計・登記・税務等の基盤システムを整備したい"],lo:["ຢາກປ່ຽນຂັ້ນຕອນ-ຂໍ້ມູນພາກລັດເປັນດິຈິຕອນ","ຕ້ອງການ ICT Partner ສຳລັບໂຄງການ ODA","ຢາກສ້າງລະບົບພື້ນຖານ ສະຖິຕິ-ທະບຽນ-ພາສີ"],en:["Digitize public procedures & data","Need an ICT partner for ODA projects","Build core systems (statistics, registry, tax)"]},
+  inc:{ja:["政策・制度に沿ったシステム企画・提案書作成","JICA・METI等 日本側スキームとの連携支援","行政システムの開発・運用(電子政府・MRV・観光DX等)"],lo:["ວາງແຜນ-ຂຽນບົດສະເໜີ ຕາມນະໂຍບາຍ","ປະສານກັບກົນໄກຝ່າຍຍີ່ປຸ່ນ (JICA, METI)","ພັດທະນາ-ດຳເນີນລະບົບພາກລັດ (e-Gov, MRV, ທ່ອງທ່ຽວ)"],en:["System planning & proposals aligned with policy","Coordination with Japanese schemes (JICA, METI)","Build & operate public systems (e-Gov, MRV, tourism)"]}},
+ {ic:"📦",new:0,t:{ja:"kintone開発・導入",lo:"ພັດທະນາ-ນຳໃຊ້ kintone",en:"kintone development"},u:{ja:"アプリ単位〜",lo:"ຕໍ່ແອັບ~",en:"Per app~"},
+  d:{ja:"サイボウズkintoneで業務アプリを高速構築。設計から運用定着まで伴走します。",lo:"ສ້າງແອັບວຽກງານດ້ວຍ kintone ຢ່າງວ່ອງໄວ ດູແລຈົນນຳໃຊ້ຈິງ.",en:"Rapid business apps on Cybozu kintone, from design to adoption."},
+  is:{ja:["営業案件・顧客管理を見える化したい","承認ワークフローを電子化したい","日本本社と情報共有したい"],lo:["ຢາກເຫັນພາບການຂາຍ-ລູກຄ້າ","ຢາກປ່ຽນ Workflow ເປັນດິຈິຕອນ","ຢາກແບ່ງປັນຂໍ້ມູນກັບ HQ ຍີ່ປຸ່ນ"],en:["Visualize sales & customers","Digitize approvals","Share data with Japan HQ"]},
+  inc:{ja:["業務ヒアリング・アプリ設計","アプリ構築・プラグイン設定","運用ルール整備・定着支援"],lo:["ຮັບຟັງວຽກ-ອອກແບບແອັບ","ສ້າງແອັບ-ຕັ້ງ Plugin","ວາງກົດ-ຕິດຕາມການໃຊ້"],en:["Hearing & app design","App build & plugins","Rules & adoption support"]}},
+ {ic:"🤖",new:1,t:{ja:"AI連携 kintone開発",lo:"kintone + AI",en:"AI-powered kintone"},u:{ja:"アプリ単位〜",lo:"ຕໍ່ແອັບ~",en:"Per app~"},
+  d:{ja:"kintoneにAIを組み込み、報告書の自動要約、問い合わせ分類、入力補助を実現します。",lo:"ເຊື່ອມ AI ເຂົ້າ kintone: ສະຫຼຸບບົດລາຍງານ, ຈັດປະເພດຄຳຖາມ, ຊ່ວຍປ້ອນຂໍ້ມູນ.",en:"Embed AI into kintone: summarize reports, classify inquiries, assist entry."},
+  is:{ja:["日報・報告書の確認に時間がかかる","問い合わせ対応を効率化したい","多言語データを扱っている"],lo:["ອ່ານບົດລາຍງານໃຊ້ເວລາຫຼາຍ","ຢາກຕອບຄຳຖາມໄວຂຶ້ນ","ມີຂໍ້ມູນຫຼາຍພາສາ"],en:["Reports take long to review","Speed up inquiries","Multilingual data"]},
+  inc:{ja:["AI活用ポイント診断","AI連携カスタマイズ開発","翻訳・要約・分類の自動化"],lo:["ກວດຈຸດໃຊ້ AI","ພັດທະນາການເຊື່ອມ AI","ແປ-ສະຫຼຸບ-ຈັດປະເພດ ອັດຕະໂນມັດ"],en:["AI assessment","AI integration dev","Auto translate/summarize/classify"]}},
+ {ic:"🧩",new:1,t:{ja:"Wagby開発",lo:"ພັດທະນາ Wagby",en:"Wagby development"},u:{ja:"案件単位",lo:"ຕໍ່ໂຄງການ",en:"Per project"},
+  d:{ja:"国産ローコード基盤Wagbyで、帳票・権限管理を備えた業務システムを短期構築。",lo:"ສ້າງລະບົບເຕັມຮູບແບບ (ໃບລາຍງານ, ສິດນຳໃຊ້) ດ້ວຍ Low-code Wagby ໃນເວລາສັ້ນ.",en:"Full systems with reports & permissions, built fast on Wagby low-code."},
+  is:{ja:["スクラッチ開発ほどの予算はない","帳票や権限管理が必要","将来の内製化も見据えたい"],lo:["ງົບບໍ່ຮອດ Scratch","ຕ້ອງການໃບລາຍງານ-ສິດນຳໃຊ້","ຢາກດູແລເອງໃນອະນາຄົດ"],en:["Scratch is over budget","Need reports & access control","Plan in-house later"]},
+  inc:{ja:["Wagby設計・構築","既存システムからのデータ移行","保守・機能追加"],lo:["ອອກແບບ-ສ້າງ Wagby","ຍ້າຍຂໍ້ມູນ","ບຳລຸງຮັກສາ-ເພີ່ມຟັງຊັນ"],en:["Design & build","Data migration","Maintenance & enhancements"]}},
+ {ic:"🛠️",new:0,t:{ja:"ITサポート",lo:"IT Support",en:"IT support"},u:{ja:"月額",lo:"ລາຍເດືອນ",en:"Monthly"},
+  d:{ja:"PC・ネットワーク・クラウドのトラブル対応と定期メンテナンスを月額で。",lo:"ແກ້ໄຂບັນຫາ PC-ເນັດເວີກ-Cloud ແລະ ບຳລຸງຮັກສາປະຈຳ ແບບລາຍເດືອນ.",en:"Monthly support for PCs, networks and cloud."},
+  is:{ja:["社内にIT担当がいない","トラブル時にすぐ相談したい","日本本社とのIT連絡を任せたい"],lo:["ບໍ່ມີພະນັກງານ IT","ຢາກມີຄົນປຶກສາຕອນມີບັນຫາ","ຢາກໃຫ້ປະສານ IT ກັບຍີ່ປຸ່ນ"],en:["No in-house IT","Need someone on call","Coordinate with Japan HQ"]},
+  inc:{ja:["ヘルプデスク(電話・チャット)","定期訪問・予防メンテナンス","PC・アカウント・資産管理"],lo:["Helpdesk (ໂທ-ແຊັດ)","ເຂົ້າວຽກປະຈຳ","ຄຸ້ມຄອງ PC-ບັນຊີ-ຊັບສິນ"],en:["Helpdesk (phone & chat)","Regular visits","PC/account/asset mgmt"]}},
+ {ic:"☁️",new:0,t:{ja:"クラウド・インフラ構築",lo:"Cloud / Infrastructure",en:"Cloud & infrastructure"},u:{ja:"案件単位",lo:"ຕໍ່ໂຄງການ",en:"Per project"},
+  d:{ja:"AWS等のクラウドやオフィスネットワークを設計・構築。セキュリティ対策も支援。",lo:"ອອກແບບ-ຕິດຕັ້ງ Cloud ແລະ ເນັດເວີກຫ້ອງການ ພ້ອມຄວາມປອດໄພ.",en:"Design and build cloud and office networks, with security."},
+  is:{ja:["オフィス移転・新設","サーバーをクラウド化したい","セキュリティが不安"],lo:["ຍ້າຍ/ເປີດຫ້ອງການໃໝ່","ຢາກຂຶ້ນ Cloud","ກັງວົນຄວາມປອດໄພ"],en:["New office setup","Move to the cloud","Security worries"]},
+  inc:{ja:["ネットワーク設計・機器設置","クラウド移行・構築","バックアップ・セキュリティ設定"],lo:["ອອກແບບເນັດເວີກ","ຍ້າຍ-ສ້າງ Cloud","Backup-ຄວາມປອດໄພ"],en:["Network design & install","Cloud migration","Backup & security"]}},
+ {ic:"🌏",new:0,t:{ja:"ブリッジSE・IT人材",lo:"Bridge SE / ບຸກຄະລາກອນ IT",en:"Bridge SE & staffing"},u:{ja:"人月",lo:"ຕໍ່ຄົນ-ເດືອນ",en:"Per person-month"},
+  d:{ja:"トリリンガルSEが御社チームやオフショア窓口として参画します。",lo:"SE 3 ພາສາ ເຂົ້າຮ່ວມທີມ ຫຼື ເປັນຈຸດປະສານ Offshore ຂອງທ່ານ.",en:"Trilingual engineers join your team or act as your offshore bridge."},
+  is:{ja:["日本本社との橋渡し役が欲しい","開発リソースが足りない","タイ拠点ともやり取りがある"],lo:["ຕ້ອງການຄົນເຊື່ອມ HQ","ຂາດນັກພັດທະນາ","ມີວຽກກັບຝ່າຍໄທ"],en:["Need a bridge to HQ","Short on devs","Also work with Thailand"]},
+  inc:{ja:["ブリッジSE(要件・進捗管理)","開発エンジニア(Java/Web/kintone)","通訳・ドキュメント翻訳込み"],lo:["Bridge SE","ນັກພັດທະນາ (Java/Web/kintone)","ລວມແປພາສາ-ເອກະສານ"],en:["Bridge SE (reqs & PM)","Developers","Interpreting & docs"]}},
+ {ic:"🎓",new:0,t:{ja:"ITトレーニング",lo:"ຝຶກອົບຮົມ IT",en:"IT training"},u:{ja:"回・コース",lo:"ຕໍ່ຄັ້ງ/ຄອສ",en:"Per session"},
+  d:{ja:"kintone活用、Officeスキル、セキュリティ教育などをラオス語でカスタマイズ実施。",lo:"ຝຶກອົບຮົມ kintone, Office, ຄວາມປອດໄພ — ເປັນພາສາລາວ ປັບຕາມບໍລິສັດ.",en:"kintone, Office and security training in Lao, tailored to you."},
+  is:{ja:["社員のITスキルを底上げしたい","ツールが使いこなせていない","セキュリティ意識を高めたい"],lo:["ຢາກຍົກທັກສະ IT","ໃຊ້ເຄື່ອງມືບໍ່ເຕັມທີ່","ຢາກເພີ່ມຄວາມປອດໄພ"],en:["Upskill staff","Tools underused","Raise security awareness"]},
+  inc:{ja:["業務に合わせた教材作成","集合研修・ハンズオン","理解度テスト・フォローアップ"],lo:["ເອກະສານຕາມວຽກຈິງ","ອົບຮົມ-ພາກປະຕິບັດ","ທົດສອບ-ຕິດຕາມ"],en:["Custom materials","Hands-on sessions","Assessment & follow-up"]}}
+];
+
+/* ---- Thai translations for services ---- */
+const TH_S=[
+ {t:"พัฒนาระบบตามความต้องการ (SI)",u:"ต่อโปรเจกต์",d:"พัฒนาระบบธุรกิจแบบสั่งทำ ด้วยคุณภาพมาตรฐานญี่ปุ่นในราคาท้องถิ่น",is:["ซอฟต์แวร์สำเร็จรูปไม่ตรงกับงาน","อยากเปลี่ยนงานกระดาษ/Excel เป็นระบบ","อยากเปลี่ยนระบบเก่า"],inc:["ออกแบบความต้องการ (ญี่ปุ่น/ลาว/ไทย)","พัฒนา ทดสอบ นำไปใช้","คู่มือและอบรม"]},
+ {t:"โซลูชันสำหรับภาครัฐ",u:"โครงการ / ODA",d:"รัฐบาลดิจิทัล ระบบราชการ Carbon Credit (MRV) DX ท่องเที่ยว — นำประสบการณ์โครงการ JICA-METI สู่งานภาครัฐ",is:["อยากเปลี่ยนขั้นตอนราชการเป็นดิจิทัล","ต้องการพาร์ตเนอร์ ICT สำหรับโครงการ ODA","อยากสร้างระบบพื้นฐาน สถิติ-ทะเบียน-ภาษี"],inc:["วางแผน-เขียนข้อเสนอตามนโยบาย","ประสานกับกลไกฝ่ายญี่ปุ่น (JICA, METI)","พัฒนา-ดูแลระบบภาครัฐ (e-Gov, MRV, ท่องเที่ยว)"]},
+ {t:"พัฒนา-ติดตั้ง kintone",u:"ต่อแอป~",d:"สร้างแอปงานด้วย kintone อย่างรวดเร็ว ดูแลตั้งแต่ออกแบบจนใช้งานจริง",is:["อยากเห็นภาพงานขาย-ลูกค้า","อยากเปลี่ยน Workflow อนุมัติเป็นดิจิทัล","อยากแชร์ข้อมูลกับ HQ ญี่ปุ่น"],inc:["รับฟังงาน-ออกแบบแอป","สร้างแอป-ตั้งค่า Plugin","วางกฎ-ติดตามการใช้งาน"]},
+ {t:"kintone + AI",u:"ต่อแอป~",d:"เชื่อม AI เข้า kintone: สรุปรายงานอัตโนมัติ จัดหมวดคำถาม ช่วยกรอกข้อมูล",is:["อ่านรายงานใช้เวลานาน","อยากตอบคำถามเร็วขึ้น","มีข้อมูลหลายภาษา"],inc:["ประเมินจุดใช้ AI","พัฒนาการเชื่อม AI","แปล-สรุป-จัดหมวด อัตโนมัติ"]},
+ {t:"พัฒนา Wagby",u:"ต่อโครงการ",d:"สร้างระบบเต็มรูปแบบ (รายงาน สิทธิ์ผู้ใช้) ด้วย Low-code Wagby ในเวลาสั้น",is:["งบไม่ถึงการพัฒนาแบบ Scratch","ต้องการรายงานและควบคุมสิทธิ์","อยากดูแลเองในอนาคต"],inc:["ออกแบบ-สร้าง Wagby","ย้ายข้อมูล","บำรุงรักษา-เพิ่มฟังก์ชัน"]},
+ {t:"IT Support",u:"รายเดือน",d:"แก้ปัญหา PC เครือข่าย Cloud และบำรุงรักษาประจำ แบบรายเดือน",is:["ไม่มีพนักงานไอที","อยากมีคนปรึกษาเวลามีปัญหา","อยากให้ประสานไอทีกับญี่ปุ่น"],inc:["Helpdesk (โทร-แชท)","เข้าดูแลประจำ","จัดการ PC-บัญชี-ทรัพย์สินไอที"]},
+ {t:"Cloud / Infrastructure",u:"ต่อโครงการ",d:"ออกแบบ-ติดตั้ง Cloud และเครือข่ายสำนักงาน พร้อมความปลอดภัย",is:["ย้าย/เปิดสำนักงานใหม่","อยากขึ้น Cloud","กังวลความปลอดภัย"],inc:["ออกแบบเครือข่าย-ติดตั้ง","ย้าย-สร้าง Cloud","Backup-ความปลอดภัย"]},
+ {t:"Bridge SE / บุคลากรไอที",u:"ต่อคน-เดือน",d:"วิศวกร 3 ภาษาเข้าร่วมทีม หรือเป็นจุดประสาน Offshore ของคุณ",is:["ต้องการคนเชื่อม HQ","ขาดนักพัฒนา","มีงานติดต่อกับฝั่งไทย"],inc:["Bridge SE","นักพัฒนา (Java/Web/kintone)","รวมแปลภาษา-เอกสาร"]},
+ {t:"อบรมไอที",u:"ต่อครั้ง/คอร์ส",d:"อบรม kintone, Office, ความปลอดภัย — ภาษาลาว/ไทย ปรับตามบริษัท",is:["อยากยกระดับทักษะไอที","ใช้เครื่องมือไม่เต็มที่","อยากเพิ่มความตระหนักด้านความปลอดภัย"],inc:["เอกสารตามงานจริง","อบรม-ปฏิบัติจริง","ทดสอบ-ติดตามผล"]}
+];
+TH_S.forEach((x,i)=>{S[i].t.th=x.t;S[i].u.th=x.u;S[i].d.th=x.d;S[i].is.th=x.is;S[i].inc.th=x.inc;});
+
+let lang="ja";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const T=()=>I[lang];
+
+function applyI18n(){
+  $$("[data-i]").forEach(el=>{const k=el.dataset.i;if(T()[k]!==undefined)el.textContent=T()[k];});
+  renderSvcs();
+  document.documentElement.lang=lang;
+}
+function renderSvcs(){
+  $("#svcs").innerHTML=S.map((s,i)=>`
+    <div class="svc" onclick="openSvc(${i})">
+      ${s.new?'<span class="new">NEW</span>':''}
+      <div class="ic">${s.ic}</div>
+      <h3>${s.t[lang]}</h3>
+      <div class="u">${s.u[lang]}</div>
+      <p>${s.d[lang]}</p>
+      <span class="more">${lang==="ja"?"詳しく見る ›":lang==="lo"?"ເບິ່ງເພີ່ມ ›":lang==="th"?"ดูรายละเอียด ›":"Learn more ›"}</span>
+    </div>`).join("");
+  $("#ct-svc").innerHTML=`<option>${T().sel}</option>`+S.map(s=>`<option>${s.t[lang]}</option>`).join("");
+}
+function openSvc(i){
+  const s=S[i];
+  $("#modal").innerHTML=`
+    <div class="hd2"><div class="ic">${s.ic}</div>
+      <div><h3>${s.t[lang]}</h3><span class="u">${s.u[lang]}${s.new?' &nbsp;<span style="color:#e04545;">NEW</span>':''}</span></div></div>
+    <p class="d">${s.d[lang]}</p>
+    <div class="lbl">${T().m_issue}</div><ul>${s.is[lang].map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="lbl">${T().m_inc}</div><ul>${s.inc[lang].map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="close">
+      <a class="btn gold" href="#contact" onclick="closeM();selectSvc(${i})">${T().m_cta}</a>
+      <button class="x" onclick="closeM()">${T().m_x}</button>
+    </div>`;
+  $("#ovl").classList.add("on");
+}
+function selectSvc(i){ $("#ct-svc").selectedIndex=i+1; }
+function closeM(){ $("#ovl").classList.remove("on"); }
+$("#ovl").addEventListener("click",e=>{if(e.target.id==="ovl")closeM();});
+function sendForm(){
+  const t=$("#toast");t.textContent="✅ "+T().ct_done;
+  t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2400);
+}
+$$(".langs button").forEach(b=>b.addEventListener("click",()=>{
+  $$(".langs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  lang=b.dataset.lang;applyI18n();}));
+applyI18n();
+</script>
+</body>
+</html>
